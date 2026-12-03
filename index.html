@@ -496,7 +496,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <aside class="report" aria-live="polite">
       <h3>Retrato da operação</h3>
       <div id="rep"><p>Marque as respostas para montar o retrato.</p></div>
-      <div class="meter"><i id="bar"></i></div>
+      <div class="meter" hidden><i id="bar"></i></div>
       <div class="acts">
         <a class="btn y" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
         <a class="btn o" id="em" href="#">Enviar por e-mail</a>
@@ -587,12 +587,13 @@ function render(){
   <div class="lbl">Frente mais próxima</div><p><b>${ord.length?NOME[ord[0]]:"—"}</b>${ord[1]?" · depois "+NOME[ord[1]]:""}</p>
   <div class="lbl">Pontos a esclarecer na conversa</div><ul>${pontos.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
   ${rel?`<div class="lbl">Seu relato</div><p>${esc(rel.length>280?rel.slice(0,280)+"…":rel)}</p>`:""}
-  <div class="lbl">Prioridade: ${nivel} (${p}/100)</div>`;
+  `;
  bar.style.width=p+"%";
  const c=["nome","empresa","cidade","fone","relato"].map(val);
- resumo=["Diagnóstico rápido SIG Roadmap",c[1]&&"Transportadora: "+c[1],c[0]&&"Contato: "+c[0],c[2]&&"Cidade/UF: "+c[2],c[3]&&"WhatsApp: "+c[3],
+ resumo=["Olá! Vim pelo site do SIG Roadmap.","Diagnóstico rápido SIG Roadmap",
   d.frota[0]&&"Frota: "+L["frota"+d.frota[0]],rot.length&&"Rotinas: "+lista(rot),fon.length&&"Dados em: "+lista(fon),sin.length&&"Sinais: "+lista(sin),fq&&"Frequência: "+fq,
-  "Gargalo provável: "+gargalo,ord.length&&"Frente indicada: "+NOME[ord[0]],"Prioridade: "+nivel+" ("+p+"/100)",rel&&"Relato: "+rel].filter(Boolean).join("\n");
+  "Gargalo provável: "+gargalo,ord.length&&"Frente indicada: "+NOME[ord[0]],rel&&"Relato: "+rel,(c[0]||c[1]||c[2]||c[3])&&"
+Meus dados:",c[0]&&"Nome: "+c[0],c[1]&&"Transportadora: "+c[1],c[2]&&"Cidade/UF: "+c[2],c[3]&&"WhatsApp: "+c[3]].filter(Boolean).join("\n");
  links();
 }
 function links(){
