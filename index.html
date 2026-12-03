@@ -121,7 +121,7 @@ input[type=text],input[type=email],input[type=tel]{font:16px Barlow;padding:10px
 .ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .ctabs button{font:600 14px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .ctabs button[aria-current=true]{background:var(--sign);border-color:var(--sign);color:#fff}
-.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:12px;scrollbar-width:none}
+.car{display:flex;align-items:flex-start;transition:height .3s ease;overflow-y:hidden;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:12px;scrollbar-width:none}
 .car::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;min-width:0}
 .win{background:#f4f3f0;color:#1d1d1b;border-radius:12px;overflow:hidden;border:1px solid #d9d7d0;margin:0 2px}
@@ -167,6 +167,7 @@ input[type=text],input[type=email],input[type=tel]{font:16px Barlow;padding:10px
 .tmsbox p{margin:0}.flow{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;font-size:14px;font-weight:600}.flow>*{flex:0 1 auto}.flow>span.ch{max-width:140px}
 @media(max-width:600px){.flow{flex-wrap:wrap}}
 .flow .src{display:grid;gap:6px}.flow span.ch{background:light-dark(#e3eef6,#22313d);border-radius:8px;padding:6px 10px}
+.flow{align-items:stretch}.flow>b,.flow>svg{align-self:center}.flow .out{display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--sign);color:#fff;border-radius:10px;padding:10px 14px;min-width:170px}.flow .out span{display:flex;align-items:center;gap:8px}.flow .out span::before{content:"";width:7px;height:7px;border-radius:50%;background:#7fb3d5;flex:none}
 .flow b{background:var(--sign);color:#fff;border-radius:8px;padding:10px 12px}.flow svg{width:26px;height:26px;flex:none;color:var(--green)}
 textarea{font:16px/1.5 Barlow,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%;resize:vertical;min-height:96px}
 /* jornada */
@@ -260,7 +261,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <div class="tmsbox">
     <p><b>Você não precisa fazer tudo no nosso sistema (opcional).</b> Se a equipe já lança no TMS principal da empresa, continua lançando lá: o SIG Roadmap puxa os dados do TMS, do rastreador e das planilhas sozinho.</p>
     <div class="flow" aria-label="O TMS, o rastreador e as planilhas alimentam o SIG Roadmap, que entrega painel, alertas e indicadores">
-      <div class="src"><span class="ch">TMS da empresa</span><span class="ch">Rastreador</span><span class="ch">Planilhas</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>SIG Roadmap</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="ch">Painel, alertas e indicadores</span>
+      <div class="src"><span class="ch">TMS da empresa</span><span class="ch">Rastreador</span><span class="ch">Planilhas</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>SIG Roadmap</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="out"><span>Painel da operação</span><span>Alertas antes do problema</span><span>Indicadores com origem</span></div>
     </div>
   </div>
   <div class="grid">
@@ -274,7 +275,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band alt" id="portal"><div class="wrap">
   <h2>O portal por dentro</h2>
-  <p class="lead">Um painel que se atualiza sozinho a cada poucos minutos, lendo o rastreador, o TMS e as planilhas que a operação já usa. Passe pelas telas com as setas. Números reais de uma operação em uso, sem identificar a empresa; cada transportadora escolhe e personaliza os módulos.</p>
+  <p class="lead">Um painel que se atualiza sozinho a cada poucos minutos, lendo o rastreador, o TMS e as planilhas que a operação já usa.</p>
   <div class="carw">
     <div class="ctabs" id="ctabs" aria-label="Telas do portal">
       <button type="button" aria-current="true">Visão geral</button><button type="button" aria-current="false">Mapa e quadro da frota</button><button type="button" aria-current="false">Viagens e pontualidade</button><button type="button" aria-current="false">Jornada do motorista</button><button type="button" aria-current="false">Custos da frota</button><button type="button" aria-current="false">Manutenção e alertas</button><button type="button" aria-current="false">Índices contábeis</button><button type="button" aria-current="false">Comercial</button>
@@ -478,7 +479,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <fieldset><legend>2. Quais rotinas mais pesam hoje?</legend><div class="opts" data-q="rotinas" data-t="checkbox"></div></fieldset>
       <fieldset><legend>3. Onde estão os dados delas?</legend><div class="opts" data-q="fontes" data-t="checkbox"></div></fieldset>
       <fieldset><legend>4. O que acontece nessas rotinas?</legend><div class="opts" data-q="sinais" data-t="checkbox"></div></fieldset>
-      <fieldset><legend>5. Com que frequência?</legend><div class="opts" data-q="freq" data-t="radio"></div></fieldset>
+      <fieldset><legend>5. Com que frequência? <small>(pode marcar mais de uma)</small></legend><div class="opts" data-q="freq" data-t="checkbox"></div></fieldset>
       <fieldset><legend>6. Quer contar com suas palavras? (opcional)</legend>
         <label for="relato" class="small" style="display:block;margin-bottom:6px">O que mais incomoda, como a rotina funciona hoje, o que já tentaram.</label>
         <textarea id="relato" rows="4" maxlength="1500" placeholder="Ex.: conferimos as faturas de escolta à mão toda semana e sempre aparece diferença no feriado."></textarea>
@@ -576,9 +577,9 @@ function render(){
  const ord=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]).filter(k=>sc[k]>0);
  const lc=s=>/^[A-ZÀ-Ý][a-zà-ý]+(\s|$)/.test(s)?s[0].toLowerCase()+s.slice(1):s;
  const rot=d.rotinas.map(r=>lc(L["rotinas"+r])),fon=d.fontes.map(x=>lc(L["fontes"+x])),sin=d.sinais.map(x=>lc(L["sinais"+x]));
- const fq=d.freq[0]?{dia:"todo dia",sem:"toda semana",mes:"todo mês",var:"sem data fixa"}[d.freq[0]]:"";
+ const FQ={dia:"todo dia",sem:"toda semana",mes:"todo mês",var:"sem data fixa"},fq=d.freq.length?lista(d.freq.map(x=>FQ[x])):"";
  let gargalo=rot.length?`${rot[0][0].toUpperCase()+rot[0].slice(1)}${fq?", "+fq:""}${fon.length?", a partir de "+lista(fon):""}${sin.length?", com "+lista(sin):""}.`:"Ainda falta marcar a rotina que mais pesa.";
- let p=d.rotinas.length*8+d.sinais.length*9+({dia:20,sem:14,mes:8,var:6}[d.freq[0]]||0)+({ate20:4,"21a80":8,"81a250":12,"250":16}[d.frota[0]]||0);p=Math.min(100,p);
+ let p=d.rotinas.length*8+d.sinais.length*9+Math.max(0,...d.freq.map(x=>({dia:20,sem:14,mes:8,var:6}[x]||0)))+({ate20:4,"21a80":8,"81a250":12,"250":16}[d.frota[0]]||0);p=Math.min(100,p);
  const nivel=p>=70?"Alta":p>=40?"Média":"Inicial";
  const pontos=d.fontes.map(x=>ESC[x]);if(d.sinais.includes("pessoa"))pontos.push("Quem é a pessoa-chave e o que acontece quando ela falta");if(!pontos.length)pontos.push("Onde ficam os dados dessa rotina hoje");
  rep.innerHTML=`<div class="lbl">Possível gargalo</div><p>${esc(gargalo)}</p>
@@ -621,12 +622,12 @@ const car=document.getElementById("car"),prev=document.getElementById("prev"),ne
 const slides=[...car.querySelectorAll(".slide")],tabs=[...document.querySelectorAll("#ctabs button")];
 let atual=0;
 const ir=i=>{i=Math.max(0,Math.min(slides.length-1,i));car.scrollTo({left:slides[i].offsetLeft-car.offsetLeft,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});marcar(i)};
-const marcar=i=>{atual=i;cards.forEach(c=>{c.hidden=+c.dataset.s!==i});prev.disabled=i===0;next.disabled=i===slides.length-1;tabs.forEach((t,k)=>t.setAttribute("aria-current",k===i?"true":"false"))};
+const marcar=i=>{atual=i;car.style.height=slides[i].offsetHeight+"px";cards.forEach(c=>{c.hidden=+c.dataset.s!==i});prev.disabled=i===0;next.disabled=i===slides.length-1;tabs.forEach((t,k)=>t.setAttribute("aria-current",k===i?"true":"false"))};
 prev.addEventListener("click",()=>ir(atual-1));next.addEventListener("click",()=>ir(atual+1));
 tabs.forEach((t,k)=>t.addEventListener("click",()=>ir(k)));
 car.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();ir(atual+1)}if(e.key==="ArrowLeft"){e.preventDefault();ir(atual-1)}});
 let rolar=null;car.addEventListener("scroll",()=>{clearTimeout(rolar);rolar=setTimeout(()=>{const i=Math.round(car.scrollLeft/car.clientWidth);if(i!==atual)marcar(i)},80)});
-marcar(0);
+marcar(0);addEventListener("resize",()=>marcar(atual));
 
 /* ---------- abertura: caminhão seguindo até o fim da estrada ---------- */
 const NS="http://www.w3.org/2000/svg",VY=190,K=210;
