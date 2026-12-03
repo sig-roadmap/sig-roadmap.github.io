@@ -26,7 +26,7 @@ a{color:inherit}
 .small{font-size:13px;color:var(--mut)}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
-/* nav */
+/* nav */ .fc{position:relative}.fc>summary{list-style:none;cursor:pointer}.fc>summary::-webkit-details-marker{display:none}.fc .menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;display:grid;gap:8px;padding:12px;background:var(--asf);border:2px solid var(--steel);border-radius:8px;z-index:6}.fc .menu .btn{width:100%}
 nav{position:sticky;top:0;z-index:5;background:var(--asf);color:#fff;border-bottom:3px solid var(--yel)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font:700 26px "Barlow Condensed",sans-serif;text-decoration:none;color:#fff}
@@ -189,7 +189,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <nav><div class="wrap">
   <a class="logo" href="#topo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="6" fill="#2f4a5e" stroke="#7fb3d5" stroke-width="2"/><path d="M9 26 L17 8 L25 26" fill="none" stroke="#e8eaed" stroke-width="3" stroke-linejoin="round"/><path d="M17 14v3M17 20v3" stroke="#fff" stroke-width="2"/></svg>SIG <b>Roadmap</b></a>
   <div class="links"><a href="#problemas">Problemas</a><a href="#solucoes">Soluções</a><a href="#portal">Portal</a><a href="#diagnostico">Diagnóstico</a><a href="#jornada">Como trabalhamos</a></div>
-  <a class="btn y" href="#diagnostico">Fazer diagnóstico</a>
+  <details class="fc" id="fc"><summary class="btn o">Fale conosco</summary><div class="menu"><a class="btn y" target="_blank" rel="noopener" href="https://wa.me/5527997407977?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20SIG%20Roadmap%20e%20gostaria%20de%20falar%20sobre%20a%20minha%20transportadora.">WhatsApp</a><a class="btn o" href="mailto:comercial@sigroadmap.com.br?subject=Contato%20pelo%20site">E-mail</a></div></details><a class="btn y" href="#diagnostico">Fazer diagnóstico</a>
 </div></nav>
 
 <header class="hero band" id="topo"><div class="wrap hg">
@@ -528,7 +528,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div class="card"><h3>Quem decide</h3>Quem aprova as exceções hoje: tráfego, frota ou financeiro.</div>
   </div>
   <div class="ctas" style="margin-top:22px"><a class="btn y" href="#diagnostico">Começar pelo diagnóstico</a></div>
-  <p id="ctxt" class="small" style="color:#c9ced4;margin-top:14px"></p>
+  <div class="ctas" style="margin-top:14px"><a class="btn y" target="_blank" rel="noopener" href="https://wa.me/5527997407977?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20SIG%20Roadmap%20e%20gostaria%20de%20falar%20sobre%20a%20minha%20transportadora.">Falar no WhatsApp</a><a class="btn o" href="mailto:comercial@sigroadmap.com.br?subject=Contato%20pelo%20site">Enviar e-mail</a></div><p id="ctxt" class="small" style="color:#c9ced4;margin-top:14px"></p>
 </div></section>
 
 <footer><div class="wrap">
@@ -618,7 +618,7 @@ try{const s=JSON.parse(sessionStorage.getItem("sigroadmap-diag")||"null");if(s){
 const ct=[CONTATO.whatsapp&&"WhatsApp: +"+CONTATO.whatsapp,CONTATO.email&&"E-mail: "+CONTATO.email].filter(Boolean);
 document.getElementById("ctxt").textContent=ct.length?ct.join(" · "):"E-mail e WhatsApp comerciais em preparação.";
 render();
-/* ---------- carrossel do portal ---------- */
+{const d=document.getElementById("fc");document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",e=>{if(e.key==="Escape")d.open=false});d.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>{d.open=false},150)))}/* ---------- carrossel do portal ---------- */
 const car=document.getElementById("car"),prev=document.getElementById("prev"),next=document.getElementById("next"),cards=[...document.querySelectorAll("#mods .mod")];
 const slides=[...car.querySelectorAll(".slide")],tabs=[...document.querySelectorAll("#ctabs button")];
 let atual=0;
