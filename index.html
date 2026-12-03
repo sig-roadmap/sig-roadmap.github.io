@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIG Roadmap · Transportadoras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: direto, de pátio e escritório de tráfego — fala a língua da transportadora, sem jargão de TI.
+   IDEA: a página se comporta como uma placa de rodovia + um manifesto de viagem: marcos de km, checagens, status.
+   PICTURE: estrada noturna (faixas refletivas) em perspectiva com um caminhão e marcos (Mapear, Centralizar, Automatizar, Controlar) + painel de viagem.
+   COLOUR and TYPE: grafite #1c1f24, azul aço #2f4a5e / #7fb3d5, cinza claro #e8eaed como acento; Barlow Condensed (letra de placa) + Barlow.
+   LAYOUT: hero escuro de ponta a ponta; faixas alternadas; diagnóstico em coluna calma com retrato ao lado. */
+:root{color-scheme:light dark;--s-disp:#1FA855;--s-conf:#F1B73A;--s-man:#C62828;--s-uso:#1D3A6E;--s-prog:#2F75B5;--bg:light-dark(#f2f3f4,#111316);--ink:light-dark(#1c1f24,#e8eaed);--mut:light-dark(#4d5650,#a5ada7);--card:light-dark(#fff,#171b1e);--line:light-dark(#d9ddd6,#2a3034);--green:light-dark(#2f4a5e,#7fb3d5);--sign:#2f4a5e;--yel:#e8eaed;--steel:#7fb3d5;--asf:#1c1f24;--red:light-dark(#b3261e,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,5.4vw,58px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.band{padding:clamp(40px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mut)}
+.small{font-size:13px;color:var(--mut)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--asf);color:#fff;border-bottom:3px solid var(--yel)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 26px "Barlow Condensed",sans-serif;text-decoration:none;color:#fff}
+.logo b{color:var(--steel)}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;font-size:15px;opacity:.88}.links a:hover{opacity:1;text-decoration:underline}
+@media(max-width:720px){.links{display:none}}
+.btn[hidden]{display:none}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:6px;font:600 16px Barlow,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.y{background:var(--yel);color:#1c1f24}.btn.y:hover{filter:brightness(1.06)}
+.btn.o{border-color:currentColor;background:transparent;color:inherit}
+.btn.g{background:var(--sign);color:var(--yel)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+/* hero */
+.hero{background:var(--asf);color:#fff;padding-top:clamp(32px,4vw,64px)}
+.hero .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{color:#c3cbc5}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.scene{position:relative;min-height:400px;border-radius:10px;overflow:hidden;background:linear-gradient(#1d2a33,#15191d 55%)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.ok{color:#2f4a5e;font-weight:600}.rv{color:#a15c00;font-weight:600}
+@media(max-width:860px){.hero .hg{grid-template-columns:1fr}.scene{min-height:320px}}
+@media(max-width:600px){.scene{min-height:0;background:none;overflow:visible}.scene svg{position:relative;display:block;height:240px;border-radius:10px}}
+/* km strip */
+.kms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:clamp(28px,4vw,48px);background:#ffffff22;border-radius:8px;overflow:hidden}
+.km{background:#26343f;padding:14px 16px;color:#fff}
+.km span{font:700 13px Barlow,sans-serif;color:var(--steel)}.km b{display:block;font:700 22px "Barlow Condensed"}.km small{color:#c9ced4;font-size:14px}
+@media(max-width:700px){.kms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* cards */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card ul{padding-left:18px;margin:8px 0 0;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--green);margin-bottom:6px}
+.pain{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.pain div{border-left:4px solid var(--green);background:var(--card);padding:14px 16px;border-radius:0 8px 8px 0}
+.pain b{display:block}
+/* case */
+.alt{background:light-dark(#e8ebe5,#13171a)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:light-dark(#dfe4dc,#1f2529)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.ok{background:light-dark(#e3eef6,#22313d)}.pill.rv{background:light-dark(#fff0cc,#3d3010)}
+/* diagnóstico */
+.diag{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.diag{grid-template-columns:1fr}}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font:700 20px "Barlow Condensed",sans-serif;margin-bottom:8px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;margin:0}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:15px}
+.opts input:checked+span{border-color:var(--green);background:light-dark(#e3eef6,#22313d);font-weight:600}
+.opts input:focus-visible+span{outline:3px solid var(--steel);outline-offset:2px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.fields{grid-template-columns:1fr}}
+.fields label{font-size:14px;font-weight:600;display:grid;gap:4px}
+input[type=text],input[type=email],input[type=tel]{font:16px Barlow;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+.report{position:sticky;top:84px;background:var(--asf);color:#fff;border-radius:10px;padding:22px;border-top:6px solid var(--yel)}
+.report h3{color:var(--yel)}
+.report .lbl{font-size:13px;color:var(--steel);margin:14px 0 2px}
+.report p{margin:0}
+.report ul{margin:4px 0 0;padding-left:18px}
+.meter{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden;margin-top:6px}.meter i{display:block;height:100%;background:var(--steel);width:0;transition:width .4s}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.acts .btn{min-height:44px;padding:0 14px;font-size:15px}
+#msg{min-height:1.4em;margin-top:8px;font-size:14px;color:var(--steel)}
+
+/* portal */
+.dash{background:var(--asf);color:#e8eaed;border-radius:12px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;border:1px solid #2f4a5e}
+@media(max-width:860px){.dash{grid-template-columns:1fr}}
+.dash h4{margin:0 0 10px;font:700 18px "Barlow Condensed",sans-serif;color:#fff}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat div{background:#26343f;border-radius:8px;padding:10px 12px}
+.stat b{display:block;font:700 30px "Barlow Condensed",sans-serif;color:#fff;line-height:1}
+.stat small{color:#aab4bd;font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.fl{width:100%;border-collapse:collapse;background:transparent;font-size:14px}
+.fl td,.fl th{border-bottom:1px solid #2f3a44;padding:7px 8px;color:#e8eaed;background:transparent}
+.fl th{color:#7fb3d5;font-weight:600;background:transparent}
+.alert{margin-top:12px;background:#2f4a5e;border-radius:8px;padding:10px 12px;font-size:14px}
+.mods{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:20px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.mod h3{font-size:20px;margin-bottom:4px}
+.mod p{margin:0;color:var(--mut);font-size:15px}
+.mod .tag{margin-bottom:4px}
+.mod.star{border:2px solid var(--green);background:light-dark(#eef4f9,#1e2a33)}.mod.star h3{font-size:24px}
+@media(max-width:600px){.mod.star{grid-column:auto}}
+/* carrossel do portal */
+.carw{position:relative;margin-top:22px}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ctabs button{font:600 14px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ctabs button[aria-current=true]{background:var(--sign);border-color:var(--sign);color:#fff}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:12px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.win{background:#f4f3f0;color:#1d1d1b;border-radius:12px;overflow:hidden;border:1px solid #d9d7d0;margin:0 2px}
+.wbar{display:flex;align-items:center;gap:6px;background:#1c1f24;color:#e8eaed;padding:9px 14px;font-size:14px}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#4a5058}.wbar span{margin-left:8px}.wbar em{margin-left:auto;font-style:normal;color:#7fb3d5;font-size:13px}
+.wbody{padding:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:400px;align-content:start}
+.wbody .full{grid-column:1/-1}
+@media(max-width:760px){.wbody{grid-template-columns:1fr}}
+.pn{background:#fff;border:1px solid #e2e0da;border-radius:10px;padding:12px 14px;min-width:0}
+.pn h5{margin:0 0 10px;font:700 16px "Barlow Condensed",sans-serif;color:#1d1d1b}
+.kp{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.kp div{background:#fff;border:1px solid #e2e0da;border-left:6px solid #d9d7d1;border-radius:8px;padding:9px 11px}
+.kp b{display:block;font:700 28px "Barlow Condensed",sans-serif;line-height:1}.kp small{color:#6a6964;font-size:13px}
+.k-disp{border-left-color:var(--s-disp)!important}.k-uso{border-left-color:var(--s-uso)!important}.k-prog{border-left-color:var(--s-prog)!important}.k-man{border-left-color:var(--s-man)!important}.k-conf{border-left-color:var(--s-conf)!important}.k-aco{border-left-color:#2f4a5e!important}
+.sb{display:grid;grid-template-columns:86px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.sb .t{display:flex;height:16px;border-radius:4px;overflow:hidden;background:#eceae4}.sb .t span{display:block;height:100%}
+.sb .n{text-align:right;color:#6a6964}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#6a6964;margin-top:8px}.lg span{display:inline-flex;align-items:center;gap:5px}.lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.c-ope{background:#4A6FA5}.k-ope{border-left-color:#4A6FA5!important}.c-disp{background:var(--s-disp)}.c-uso{background:var(--s-uso)}.c-prog{background:var(--s-prog)}.c-man{background:var(--s-man)}.c-conf{background:var(--s-conf)}.c-cin{background:#b9b9b3}.c-aco{background:#2f4a5e}.c-acl{background:#7fb3d5}
+.al{margin:0;padding:0;list-style:none;font-size:14px}.al li{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px solid #eceae4}.al li:first-child{border-top:0}
+.al i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px}.al small{display:block;color:#6a6964}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.kb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kb>div{background:#f4f3f0;border-radius:8px;overflow:hidden}.kb h6{margin:0;padding:6px 8px;font:600 13px Barlow,sans-serif;color:#fff}
+.kb h6.c-conf{color:#1d1d1b}.kb p{margin:0;padding:6px;display:flex;flex-wrap:wrap;gap:5px}
+.pl{display:inline-block;background:#fff;border:1px solid #d9d7d0;border-radius:5px;padding:2px 7px;font-size:13px;font-weight:600}
+.tb{width:100%;border-collapse:collapse;font-size:13px;background:#fff}.tb th,.tb td{text-align:left;padding:7px 6px;border-bottom:1px solid #eceae4;background:#fff;color:#1d1d1b}.tb th{color:#6a6964;font-weight:600}
+.ph{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+.mapa{width:100%;height:auto;display:block;background:#eef1f3;border-radius:8px}
+.big{font:700 34px "Barlow Condensed",sans-serif;line-height:1}.dn{color:var(--s-disp);font-weight:700}
+.arr{position:absolute;top:calc(50% + 26px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:var(--sign);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px #0004;z-index:2}
+.arr:hover{filter:brightness(1.15)}.arr.prev{left:-14px}.arr.next{right:-14px}.arr svg{width:22px;height:22px}
+.arr:disabled{opacity:.35;cursor:default}
+@media(max-width:600px){.arr{top:auto;bottom:-58px;transform:none}.arr.prev{left:calc(50% - 56px)}.arr.next{right:calc(50% - 56px)}.carw{margin-bottom:64px}}
+.pnote{margin:10px 0 0;font-size:13px;color:#6a6964;line-height:1.45}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.calc div{background:#f4f3f0;border-radius:8px;padding:8px 10px}.calc small{display:block;font-size:12px;color:#6a6964}.calc b{font:700 22px "Barlow Condensed",sans-serif}.calc .up{background:#e6f5ec}.calc .up b{color:#13803f}
+.fun{display:grid;gap:6px}.fun div{display:flex;justify-content:space-between;align-items:center;background:#2f4a5e;color:#fff;border-radius:6px;padding:7px 10px;font-size:14px;min-width:150px}.fun .win2{background:var(--s-disp)}.fun b{font:700 18px "Barlow Condensed",sans-serif}
+.mods{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important}
+.mod{animation:surge .35s ease both}@keyframes surge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.custom{display:flex;gap:14px;align-items:center;background:var(--asf);color:#e8eaed;border-radius:12px;padding:16px 20px;margin:18px 0 0}.custom svg{flex:none;width:34px;height:34px;color:#7fb3d5}.custom p{margin:0}.custom b{color:#fff}
+.tmsbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border:2px solid var(--green);border-radius:12px;padding:18px 20px;margin:6px 0 20px}
+@media(max-width:820px){.tmsbox{grid-template-columns:1fr}}
+.tmsbox p{margin:0}.flow{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;font-size:14px;font-weight:600}.flow>*{flex:0 1 auto}.flow>span.ch{max-width:140px}
+@media(max-width:600px){.flow{flex-wrap:wrap}}
+.flow .src{display:grid;gap:6px}.flow span.ch{background:light-dark(#e3eef6,#22313d);border-radius:8px;padding:6px 10px}
+.flow b{background:var(--sign);color:#fff;border-radius:8px;padding:10px 12px}.flow svg{width:26px;height:26px;flex:none;color:var(--green)}
+textarea{font:16px/1.5 Barlow,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%;resize:vertical;min-height:96px}
+/* jornada */
+.road-list{list-style:none;padding:0;margin:0;display:grid;gap:0;position:relative}
+.road-list li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:0 0 22px;position:relative}
+.road-list li::before{content:"";position:absolute;left:27px;top:44px;bottom:0;border-left:3px dashed var(--green)}
+.road-list li:last-child::before{display:none}
+.mk{width:56px;height:44px;background:var(--sign);color:#fff;border-radius:6px;display:grid;place-items:center;font:700 15px "Barlow Condensed",sans-serif;border:2px solid #fff;box-shadow:0 0 0 2px var(--sign)}
+.contact{background:var(--asf);color:#fff;border-top:4px solid var(--yel)}
+.contact .grid .card{background:#ffffff14;border-color:#ffffff33;color:#fff}
+footer{background:var(--asf);color:#aeb8b1;font-size:14px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#topo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="6" fill="#2f4a5e" stroke="#7fb3d5" stroke-width="2"/><path d="M9 26 L17 8 L25 26" fill="none" stroke="#e8eaed" stroke-width="3" stroke-linejoin="round"/><path d="M17 14v3M17 20v3" stroke="#fff" stroke-width="2"/></svg>SIG <b>Roadmap</b></a>
+  <div class="links"><a href="#problemas">Problemas</a><a href="#solucoes">Soluções</a><a href="#portal">Portal</a><a href="#diagnostico">Diagnóstico</a><a href="#jornada">Como trabalhamos</a></div>
+  <a class="btn y" href="#diagnostico">Fazer diagnóstico</a>
+</div></nav>
+
+<header class="hero band" id="topo"><div class="wrap hg">
+  <div>
+    <h1>Sua transportadora inteira, organizada num lugar só.</h1>
+    <p class="lead">O SIG Roadmap junta o que hoje está espalhado entre TMS, rastreador, planilhas e WhatsApp, automatiza as rotinas que tomam o dia do seu time e mostra os números da operação com a origem de cada um.</p>
+    <div class="ctas"><a class="btn y" href="#diagnostico">Mapear minha operação em 2 min</a><a class="btn o" href="#solucoes">Ver as soluções</a></div>
+  </div>
+  <div class="scene" role="img" aria-label="Caminhão visto de trás seguindo pela estrada até o horizonte, passando pelas placas Mapear, Automatizar, Controlar e, por último, Centralizar">
+    <svg id="cena" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3036"/><stop offset="1" stop-color="#101315"/></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3038"/><stop offset="1" stop-color="#1c1f24"/></linearGradient>
+      <radialGradient id="hz" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#7fb3d5" stop-opacity=".35"/><stop offset="1" stop-color="#7fb3d5" stop-opacity="0"/></radialGradient></defs>
+      <rect width="600" height="192" fill="url(#sky)"/>
+      <ellipse cx="300" cy="192" rx="260" ry="70" fill="url(#hz)"/>
+      <circle cx="470" cy="70" r="22" fill="#e8eaed" opacity=".85"/>
+      <path d="M0 192 L90 152 L170 174 L250 138 L300 170 L360 150 L450 142 L600 176 L600 200 L0 200Z" fill="#23272d"/>
+      <rect y="190" width="600" height="210" fill="#17191c"/>
+      <path d="M298 190 L302 190 L590 400 L10 400Z" fill="url(#rd)"/>
+      <path d="M298 190 L10 400M302 190 L590 400" stroke="#e8eaed" stroke-width="3" opacity=".75"/>
+      <g id="faixas" fill="#e8eaed"></g>
+      <g font-family="Barlow Condensed,sans-serif" font-weight="700" text-anchor="middle" fill="#fff">
+        <g class="sg" id="sg4"><rect x="262" y="146" width="4" height="66" fill="#8a948f"/><rect x="334" y="146" width="4" height="66" fill="#8a948f"/><rect x="226" y="126" width="148" height="34" rx="5" fill="#2f4a5e" stroke="#e8eaed" stroke-width="2.5"/><text x="300" y="150" font-size="21">CENTRALIZAR</text></g>
+        <g class="sg" id="sg3"><rect x="208" y="200" width="4" height="34" fill="#8a948f"/><rect x="164" y="182" width="92" height="26" rx="4" fill="#2f4a5e" stroke="#e8eaed" stroke-width="2"/><text x="210" y="200.5" font-size="15">CONTROLAR</text></g>
+        <g class="sg" id="sg2"><rect x="467" y="226" width="6" height="64" fill="#8a948f"/><rect x="404" y="196" width="132" height="36" rx="5" fill="#2f4a5e" stroke="#e8eaed" stroke-width="2.5"/><text x="470" y="221" font-size="20">AUTOMATIZAR</text></g>
+        <g class="sg" id="sg1"><rect x="92" y="236" width="7" height="100" fill="#8a948f"/><rect x="28" y="196" width="134" height="44" rx="6" fill="#2f4a5e" stroke="#e8eaed" stroke-width="3"/><text x="95" y="226" font-size="25">MAPEAR</text></g>
+      </g>
+      <g id="truck">
+        <ellipse cx="0" cy="6" rx="74" ry="9" fill="#000" opacity=".5"/>
+        <rect x="-58" y="-16" width="22" height="18" rx="3" fill="#0d0f11"/><rect x="36" y="-16" width="22" height="18" rx="3" fill="#0d0f11"/>
+        <rect x="-60" y="-134" width="120" height="114" rx="4" fill="#e8eaed"/>
+        <rect x="-60" y="-134" width="120" height="9" rx="3" fill="#c9d1d8"/>
+        <path d="M0 -124V-26M-31 -124V-26M31 -124V-26" stroke="#c2cad1" stroke-width="2.5"/>
+        <rect x="-7" y="-80" width="4" height="16" rx="2" fill="#8a948f"/><rect x="3" y="-80" width="4" height="16" rx="2" fill="#8a948f"/>
+        <text x="0" y="-92" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="30" fill="#2f4a5e">SIG</text>
+        <rect x="-62" y="-24" width="124" height="9" fill="#2a3036"/>
+        <rect x="-54" y="-14" width="108" height="5" fill="#e8eaed"/><path d="M-54 -14h12v5h-12zM-30 -14h12v5h-12zM-6 -14h12v5h-12zM18 -14h12v5h-12zM42 -14h12v5h-12z" fill="#c62828"/>
+        <rect x="-58" y="-38" width="13" height="9" rx="2" fill="#ff4d3d"/><rect x="45" y="-38" width="13" height="9" rx="2" fill="#ff4d3d"/>
+        <circle cx="-51" cy="-33" r="11" fill="#ff4d3d" opacity=".25"/><circle cx="51" cy="-33" r="11" fill="#ff4d3d" opacity=".25"/>
+        <rect x="-15" y="-37" width="30" height="10" rx="1.5" fill="#fff" stroke="#2a3036"/>
+      </g>
+    </svg>
+  </div>
+</div>
+<div class="wrap"><div class="kms">
+  <div class="km"><span>KM 0</span><b>Mapear</b><small>Entender a regra do seu tráfego antes de escolher ferramenta</small></div>
+  <div class="km"><span>KM 1</span><b>Automatizar</b><small>Tirar a digitação; as exceções vão para a equipe com o motivo</small></div>
+  <div class="km"><span>KM 2</span><b>Controlar</b><small>Números com origem, validados numa rota antes de ampliar</small></div>
+  <div class="km"><span>KM 3</span><b>Centralizar</b><small>Tudo num lugar só, ligado ao TMS e ao rastreador que você já usa</small></div>
+</div></div>
+</header>
+
+<section class="band" id="problemas"><div class="wrap">
+  <h2>Os dados existem, mas estão perdidos em vários lugares</h2>
+  <p class="lead">As pessoas vão e vêm, a informação fica.</p>
+  <div class="pain">
+    <div><b>Cadastro e digitação repetidos</b>Placa, motorista e cliente digitados no TMS, no rastreador e na planilha.</div>
+    <div><b>Caminhão parado sem ninguém saber</b>O veículo fica horas na garagem ou no cliente e só se descobre no fim do dia.</div>
+    <div><b>Custo que só aparece no fim do mês</b>Diesel, pedágio e manutenção conferidos quando já não dá para corrigir.</div>
+    <div><b>Motorista estourando jornada</b>Interjornada, refeição e direção contínua vistas só no fechamento da folha.</div>
+    <div><b>Operação sem tempo para processo</b>O dia a dia é apagar incêndio; controle e melhoria ficam sempre para depois.</div>
+    <div><b>Fila de viagem no improviso</b>Quem sai primeiro é decidido no WhatsApp, sem critério nem histórico.</div>
+    <div><b>Faturas conferidas linha a linha</b>Diurno, noturno, feriado, interno ou externo: a regra está na cabeça de alguém.</div>
+    <div><b>Documento vencido na barreira</b>CNH, CRLV, RNTRC, tacógrafo, seguro: sem aviso antes de vencer.</div>
+  </div>
+</div></section>
+
+<section class="band" id="solucoes"><div class="wrap">
+  <h2>Quatro frentes, começando pela que mais pesa</h2>
+  <div class="tmsbox">
+    <p><b>Você não precisa fazer tudo no nosso sistema (opcional).</b> Se a equipe já lança no TMS principal da empresa, continua lançando lá: o SIG Roadmap puxa os dados do TMS, do rastreador e das planilhas sozinho.</p>
+    <div class="flow" aria-label="O TMS, o rastreador e as planilhas alimentam o SIG Roadmap, que entrega painel, alertas e indicadores">
+      <div class="src"><span class="ch">TMS da empresa</span><span class="ch">Rastreador</span><span class="ch">Planilhas</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b>SIG Roadmap</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="ch">Painel, alertas e indicadores</span>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><span class="tag">Portal da operação</span><h3>Central de informações</h3><p>Frota, motoristas, agregados, clientes, documentos e viagens num só portal, lido do TMS que vocês já usam, com vencimentos avisados antes.</p><ul><li>Cadastro único de veículo e motorista</li><li>Controle de documentos e validades</li><li>Ocorrências e canhotos registrados</li></ul></div>
+    <div class="card"><span class="tag">Menos digitação</span><h3>Automação de rotinas</h3><p>Robôs e integrações que fazem o trabalho repetido entre sistemas, com registro do que foi feito.</p><ul><li>Cadastro no TMS a partir da planilha</li><li>Cercas no rastreador a partir do CT-e</li><li>Conferência de faturas de terceiros</li></ul></div>
+    <div class="card"><span class="tag">Números com origem</span><h3>Dashboards e indicadores</h3><p>Os indicadores que a diretoria pede, atualizados sozinhos e rastreáveis até o dado de origem.</p><ul><li>Custo por km e por viagem</li><li>Ocupação, ociosidade e consumo</li><li>Prazo de entrega por cliente</li></ul></div>
+    <div class="card"><span class="tag">Antes de implementar</span><h3>Diagnóstico da operação</h3><p>Mapeamento das rotinas, sistemas, gargalos e riscos, com prioridades e escopo por escrito.</p><ul><li>Entrevistas com tráfego, frota e financeiro</li><li>Mapa de sistemas e fontes de dados</li><li>Plano priorizado de ganho rápido</li></ul></div>
+  </div>
+  <div class="custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><p><b>Totalmente customizável de cliente para cliente.</b> Telas, módulos, indicadores, alertas, regras de cobrança e integrações são configurados para a operação de cada transportadora. Nada de pacote fechado.</p></div>
+</div></section>
+
+<section class="band alt" id="portal"><div class="wrap">
+  <h2>O portal por dentro</h2>
+  <p class="lead">Um painel que se atualiza sozinho a cada poucos minutos, lendo o rastreador, o TMS e as planilhas que a operação já usa. Passe pelas telas com as setas. Números reais de uma operação em uso, sem identificar a empresa; cada transportadora escolhe e personaliza os módulos.</p>
+  <div class="carw">
+    <div class="ctabs" id="ctabs" aria-label="Telas do portal">
+      <button type="button" aria-current="true">Visão geral</button><button type="button" aria-current="false">Mapa e quadro da frota</button><button type="button" aria-current="false">Viagens e pontualidade</button><button type="button" aria-current="false">Jornada do motorista</button><button type="button" aria-current="false">Custos da frota</button><button type="button" aria-current="false">Manutenção e alertas</button><button type="button" aria-current="false">Índices contábeis</button><button type="button" aria-current="false">Comercial</button>
+    </div>
+    <div class="car" id="car" tabindex="0" aria-roledescription="carrossel" aria-label="Telas do portal">
+      <article class="slide" aria-label="Tela 1 de 8: Visão geral"><div class="win">
+        <div class="wbar"><i></i><i></i><i></i><span>Visão geral</span><em>hoje 16:26</em></div>
+        <div class="wbody">
+          <div class="kp full"><div class="k-disp"><b>40</b><small>Disponíveis</small></div><div class="k-uso"><b>25</b><small>Em viagem</small></div><div class="k-ope"><b>24</b><small>Em operação</small></div><div class="k-prog"><b>4</b><small>Programados</small></div><div class="k-man"><b>7</b><small>Manutenção</small></div></div>
+          <div class="pn"><h5>Disponibilidade por configuração</h5>
+            <div class="sb"><span>6x2</span><span class="t"><span class="c-disp" style="width:40.0%"></span><span class="c-uso" style="width:35.6%"></span><span class="c-ope" style="width:22.2%"></span><span class="c-prog" style="width:2.2%"></span></span><span class="n">45</span></div>
+            <div class="sb"><span>6x4</span><span class="t"><span class="c-disp" style="width:40.0%"></span><span class="c-uso" style="width:25.7%"></span><span class="c-ope" style="width:28.6%"></span><span class="c-prog" style="width:5.7%"></span></span><span class="n">35</span></div>
+            <div class="sb"><span>8x4</span><span class="t"><span class="c-disp" style="width:25.0%"></span><span class="c-ope" style="width:50.0%"></span><span class="c-prog" style="width:25.0%"></span></span><span class="n">4</span></div>
+            <div class="sb"><span>Outros</span><span class="t"><span class="c-disp" style="width:77.8%"></span><span class="c-ope" style="width:22.2%"></span></span><span class="n">9</span></div>
+            <div class="lg"><span><i class="c-disp"></i>Disponível</span><span><i class="c-uso"></i>Em viagem</span><span><i class="c-ope"></i>Em operação</span><span><i class="c-prog"></i>Programado</span></div>
+          </div>
+          <div class="pn"><h5>Rastreador agora</h5>
+            <div class="sb" style="grid-template-columns:104px minmax(0,1fr) 46px"><span>Em movimento</span><span class="t"><span class="c-disp" style="width:23.1%"></span></span><span class="n">21</span></div>
+            <div class="sb" style="grid-template-columns:104px minmax(0,1fr) 46px"><span>Ligado e parado</span><span class="t"><span class="c-conf" style="width:9.9%"></span></span><span class="n">9</span></div>
+            <div class="sb" style="grid-template-columns:104px minmax(0,1fr) 46px"><span>Parado e desligado</span><span class="t"><span class="c-cin" style="width:53.8%"></span></span><span class="n">49</span></div>
+            <div class="sb" style="grid-template-columns:104px minmax(0,1fr) 46px"><span>Sem posição +24 h</span><span class="t"><span class="c-man" style="width:13.2%"></span></span><span class="n">12</span></div>
+            <p class="pnote">91 cavalos lidos do rastreador e conferidos com as planilhas a cada 5 minutos.</p>
+          </div>
+          <div class="pn full" style="border-left:6px solid var(--s-conf)"><b>Alerta cruzado:</b> frota 1077 está na cerca da borracharia sem OS aberta no sistema de manutenção. Resumo do dia vai para o WhatsApp às 19h.</div>
+        </div>
+      </div></article>
+      <article class="slide" aria-label="Tela 2 de 8: Mapa e quadro da frota"><div class="win">
+        <div class="wbar"><i></i><i></i><i></i><span>Mapa e quadro da frota</span><em>93 cavalos</em></div>
+        <div class="wbody">
+          <div class="pn"><h5>Mapa de calor · 30 dias</h5>
+            <svg class="mapa" viewBox="0 0 420 360" role="img" aria-label="Mapa de calor das posições da frota nos últimos 30 dias, concentradas entre Espírito Santo e São Paulo"><rect width="420" height="360" fill="#d3e2ec"/><g fill="#eef0ec" stroke="#b9b9b3" stroke-width=".8"><path d="M416 -66L423 -65L423 -63L411 -46L408 -44L403 -35L397 -30L394 -25L393 -27L390 -27L389 -31L387 -31L382 -34L380 -38L375 -40L370 -43L367 -44L363 -46L362 -46L355 -51L352 -52L351 -54L355 -58L357 -58L362 -66L364 -62L365 -62L369 -63L369 -61L373 -60L375 -56L376 -57L376 -55L378 -56L381 -53L383 -55L387 -55L389 -54L393 -57L398 -58L397 -60L401 -61L401 -63L402 -64L408 -66L410 -64L416 -66Z"/><path d="M326 -73L328 -69L332 -69L334 -67L338 -67L340 -65L341 -63L342 -63L344 -66L346 -65L345 -63L345 -62L350 -62L349 -59L352 -52L357 -50L356 -47L357 -46L356 -44L358 -42L357 -39L361 -37L363 -29L360 -27L361 -20L357 -18L355 -20L352 -20L351 -15L354 -12L355 -8L357 -8L357 -3L360 -2L361 0L364 2L365 0L368 1L372 -1L366 12L356 28L349 36L345 38L343 37L344 35L342 36L341 38L334 44L336 48L335 51L336 53L334 54L333 56L335 61L332 80L335 103L337 108L333 118L333 121L330 131L331 134L328 141L329 151L330 154L327 158L323 160L320 164L318 170L305 161L304 159L306 158L305 155L299 151L298 148L295 147L297 144L296 138L298 134L303 134L304 132L302 131L303 126L306 126L307 122L308 123L310 119L312 119L313 115L312 112L310 112L308 109L306 109L304 107L301 107L299 106L297 107L293 103L292 105L291 103L289 104L287 103L283 106L279 105L278 99L268 89L261 92L259 89L257 90L252 88L253 87L246 84L241 80L235 78L229 80L227 82L226 81L219 78L221 70L211 68L203 71L196 74L196 76L190 81L188 81L182 86L179 86L175 90L170 90L167 93L166 92L168 91L170 86L168 83L169 75L169 72L170 72L171 71L167 67L163 64L164 62L163 61L163 58L162 57L164 56L163 54L165 52L163 51L164 49L163 48L168 44L163 46L162 45L161 40L166 35L162 36L163 33L162 27L165 24L163 25L163 23L161 21L160 13L165 10L160 9L161 7L160 6L162 5L162 3L167 3L158 0L154 -5L158 -8L160 -13L162 -15L163 -18L164 -19L164 -21L173 -26L173 -28L175 -29L176 -31L175 -33L178 -35L183 -26L182 -25L182 -22L187 -17L191 -16L194 -14L200 -18L200 -20L202 -22L204 -21L208 -24L210 -22L213 -21L215 -27L218 -27L221 -35L223 -35L224 -37L223 -39L224 -41L221 -43L219 -48L221 -51L228 -55L233 -52L237 -53L240 -52L241 -49L245 -47L246 -49L251 -50L257 -55L267 -56L269 -62L274 -63L277 -69L284 -69L283 -68L285 -67L286 -66L288 -66L291 -60L294 -58L292 -51L295 -50L300 -53L302 -53L304 -61L307 -59L311 -61L313 -64L312 -66L317 -67L317 -70L324 -74L326 -73Z"/><path d="M293 232L287 243L284 241L280 242L269 239L270 233L266 230L267 227L266 226L268 223L266 220L269 216L277 216L279 210L282 208L282 203L285 200L285 198L287 198L288 194L288 190L285 187L286 186L281 183L281 181L284 182L288 182L288 178L285 177L286 173L282 172L283 169L285 166L289 164L292 165L289 161L291 160L293 162L297 159L305 161L318 170L316 182L317 194L314 202L310 205L306 210L305 216L304 218L303 218L303 219L300 227L299 227L295 232L295 231L293 232Z"/><path d="M71 23L70 26L70 26L68 29L68 33L77 36L90 44L91 39L93 34L96 32L97 35L99 36L102 33L105 37L108 39L108 45L110 40L112 44L118 41L118 45L121 43L123 45L126 45L130 49L131 46L130 42L131 40L132 40L132 42L134 42L135 44L137 43L139 44L140 42L142 42L146 40L151 36L158 37L159 33L160 34L160 37L166 35L161 40L161 43L162 46L168 44L163 48L164 49L163 51L165 52L163 54L164 56L162 57L163 58L163 61L164 62L163 64L167 67L171 71L170 72L169 72L169 75L169 82L167 85L162 85L161 82L157 80L156 82L157 88L154 89L149 87L147 88L148 90L147 93L149 95L147 101L149 102L150 109L143 111L142 110L140 112L138 113L137 111L137 109L138 102L136 100L136 99L117 99L116 104L117 105L115 108L115 113L138 113L137 115L138 117L135 124L140 128L141 134L142 136L137 141L135 145L133 145L133 148L134 150L138 150L139 152L137 157L139 163L133 167L132 166L131 170L123 174L122 172L119 172L116 170L115 171L111 171L109 169L103 171L100 169L97 172L94 172L90 177L86 174L85 175L83 175L83 176L80 177L75 176L73 178L68 179L63 185L62 189L59 190L56 193L54 197L55 199L51 196L49 194L46 193L42 190L36 190L29 185L26 185L24 182L20 182L18 179L15 178L10 179L7 177L5 175L10 170L6 169L4 170L2 169L1 163L3 163L3 161L-1 154L-1 150L-1 144L3 138L4 133L10 130L11 128L11 126L13 125L14 123L12 122L12 119L15 118L16 115L20 113L22 109L28 109L29 107L31 107L34 103L33 100L34 101L35 99L36 91L39 89L44 86L46 88L50 85L52 75L52 69L53 65L55 64L55 55L56 54L57 50L61 45L61 39L63 37L64 30L66 26L71 23Z"/><path d="M145 -62L146 -65L147 -66L147 -72L150 -77L156 -79L158 -85L157 -87L155 -89L148 -88L146 -85L144 -86L140 -93L138 -94L138 -95L137 -96L136 -95L135 -99L134 -98L134 -101L132 -101L134 -103L134 -104L132 -105L130 -104L128 -107L129 -108L130 -108L133 -112L137 -130L134 -148L128 -152L126 -152L125 -155L118 -155L113 -157L109 -156L108 -153L106 -154L104 -153L127 -172L129 -171L131 -172L134 -178L137 -180L138 -185L143 -190L145 -197L147 -199L147 -202L150 -203L151 -208L153 -209L153 -214L155 -215L153 -219L157 -221L157 -223L159 -223L159 -227L158 -227L159 -230L160 -230L162 -232L164 -240L161 -242L165 -244L165 -249L166 -252L165 -255L168 -257L168 -256L169 -259L170 -260L169 -257L170 -257L170 -255L173 -260L171 -256L172 -257L171 -255L173 -255L172 -254L173 -257L173 -254L174 -254L175 -257L176 -257L175 -255L176 -254L175 -252L176 -252L176 -251L178 -252L179 -254L179 -253L180 -254L179 -252L181 -253L180 -250L183 -254L181 -250L181 -247L182 -247L182 -250L183 -250L183 -249L184 -252L185 -252L184 -253L185 -253L186 -250L183 -249L183 -248L184 -249L184 -247L184 -249L185 -248L185 -248L184 -244L184 -242L185 -246L187 -245L189 -249L189 -248L190 -252L191 -248L191 -249L193 -248L194 -249L194 -248L197 -250L196 -249L195 -249L195 -245L196 -245L197 -246L197 -244L197 -246L198 -245L199 -247L199 -245L200 -247L201 -245L200 -244L197 -244L197 -242L198 -243L200 -242L197 -240L200 -242L201 -241L200 -243L202 -242L201 -241L202 -240L201 -239L202 -239L202 -241L202 -239L203 -240L202 -238L204 -239L204 -237L204 -232L207 -231L208 -227L206 -226L208 -223L215 -226L215 -225L213 -224L217 -224L216 -222L219 -226L221 -227L222 -227L222 -229L225 -230L228 -227L230 -228L235 -227L245 -222L247 -220L246 -222L252 -218L257 -219L258 -218L262 -219L262 -217L263 -218L267 -218L266 -214L268 -212L264 -206L260 -204L261 -203L258 -200L252 -199L251 -200L247 -194L246 -188L240 -180L240 -177L243 -174L240 -169L241 -167L243 -163L244 -157L243 -153L237 -146L238 -135L242 -131L243 -128L241 -120L239 -118L234 -118L229 -116L223 -119L215 -117L210 -112L209 -109L203 -106L200 -102L197 -103L194 -100L184 -97L181 -95L179 -83L175 -77L174 -72L170 -68L169 -64L171 -54L173 -53L174 -50L173 -48L173 -39L170 -31L169 -31L168 -33L165 -32L164 -33L160 -33L158 -36L157 -42L154 -44L156 -48L156 -50L153 -52L151 -52L149 -55L150 -57L147 -59L147 -60L144 -60L145 -62Z"/><path d="M211 68L221 70L219 78L226 81L227 82L229 80L235 78L241 80L246 84L253 87L252 88L257 90L259 89L261 92L268 89L278 99L279 105L283 106L287 103L289 104L291 103L292 105L293 103L297 107L299 106L301 107L304 107L306 109L308 109L310 112L312 112L313 115L312 119L310 119L308 123L307 122L306 126L303 126L302 131L304 132L303 134L298 134L296 138L297 144L295 147L298 148L299 151L305 155L306 158L304 159L305 161L297 159L293 162L291 160L289 161L292 165L289 164L285 166L283 169L282 172L286 173L285 177L288 178L288 182L284 182L281 181L281 183L286 186L285 187L288 191L288 198L287 199L285 198L285 200L282 203L282 208L279 210L277 216L269 216L266 219L268 222L266 226L267 227L263 234L259 235L261 237L258 240L258 242L256 247L257 248L254 251L256 254L242 260L238 263L236 263L236 261L234 261L226 263L226 262L222 263L221 262L210 267L205 267L200 270L199 270L196 271L190 273L183 277L181 275L180 277L179 277L179 276L177 277L177 275L176 275L176 277L173 279L175 279L176 281L175 280L174 282L173 281L172 282L171 281L166 284L166 282L161 283L160 282L161 280L158 278L160 277L159 274L153 271L152 268L153 265L155 264L152 263L155 261L153 257L154 253L157 251L157 248L154 247L153 245L152 246L151 245L145 246L146 245L143 240L142 235L140 233L143 227L142 224L139 222L139 215L135 212L135 210L131 212L129 211L125 211L124 214L123 212L122 214L119 215L116 212L116 215L112 214L103 215L101 222L99 221L99 215L97 215L95 218L93 219L91 214L93 210L88 211L86 209L78 210L67 208L64 206L52 213L51 203L52 201L53 200L52 198L56 198L54 197L56 193L59 190L62 189L63 185L68 179L73 178L75 176L80 177L83 176L83 175L85 175L86 174L90 177L94 172L97 172L100 169L103 171L109 169L111 171L115 171L116 170L119 172L122 172L123 174L131 170L132 166L133 167L139 163L137 157L139 152L138 150L134 150L133 146L133 145L135 145L137 141L142 136L141 134L140 128L136 126L135 123L138 117L137 115L138 112L140 112L142 110L143 111L150 109L149 102L147 101L149 95L147 93L148 90L147 88L149 87L154 89L157 88L156 82L157 80L161 82L162 85L169 84L170 88L166 92L167 93L170 90L175 90L179 86L182 86L188 81L190 81L196 76L196 74L203 71L211 68Z"/><path d="M-16 159L-12 162L-10 161L-6 162L-5 161L3 162L1 163L3 170L6 169L10 170L5 175L7 177L10 179L16 178L20 182L24 182L28 186L29 185L36 190L42 190L50 194L53 198L53 200L52 201L50 204L52 213L50 217L43 220L38 227L37 230L37 234L31 239L31 245L29 248L26 249L26 254L21 259L18 264L5 273L-0 279L-10 284L-13 293L-18 297L-22 310L-26 312L-29 308L-35 306L-41 309L-51 310L-52 309L-53 303L-55 301L-55 290L-56 289L-58 282L-57 277L-59 274L-60 270L-62 268L-71 268L-74 265L-75 263L-78 263L-81 267L-82 266L-86 268L-89 266L-98 266L-103 265L-104 263L-108 264L-113 263L-111 258L-112 257L-111 256L-112 254L-110 253L-112 249L-109 244L-111 243L-109 241L-110 237L-109 234L-111 233L-109 232L-112 231L-110 229L-111 228L-112 228L-113 222L-115 220L-115 217L-117 218L-116 216L-117 215L-112 212L-111 212L-109 210L-116 205L-108 187L-106 186L-106 184L-107 184L-102 167L-100 167L-103 165L-108 150L-106 150L-105 154L-100 159L-98 157L-90 155L-89 151L-86 150L-85 146L-83 144L-81 145L-78 144L-76 145L-68 141L-64 143L-57 145L-55 148L-49 150L-45 153L-39 152L-36 150L-33 148L-30 149L-28 151L-28 152L-26 153L-23 152L-21 152L-20 149L-12 142L-12 153L-14 153L-16 155L-18 158L-18 159L-16 159Z"/><path d="M-168 45L-166 41L-166 39L-162 35L-161 28L-158 24L-156 24L-154 21L-157 18L-159 10L-162 8L-162 2L-158 -3L-159 -9L-165 -10L-167 -11L-168 -10L-171 -13L-196 -13L-195 -18L-194 -17L-194 -27L-197 -33L-195 -41L-197 -44L-194 -47L-198 -55L-196 -56L-196 -60L-194 -64L-197 -67L-123 -67L-120 -69L-123 -69L-120 -84L-122 -91L-118 -96L-118 -100L-116 -103L-112 -98L-109 -88L-104 -82L-105 -77L-103 -68L-99 -67L-98 -65L-94 -64L-90 -60L-91 -58L-85 -56L-84 -52L-82 -53L70 -41L66 -34L65 -28L61 -21L62 -19L60 -16L61 -11L58 -2L58 1L60 2L58 6L60 10L59 17L60 18L61 23L58 28L60 29L60 33L61 32L63 34L61 39L61 45L57 50L56 54L55 55L55 64L53 65L52 69L52 75L50 85L46 88L44 86L39 89L36 91L35 99L34 101L33 100L34 103L31 107L29 107L28 109L22 109L20 113L16 115L15 118L12 119L12 122L14 123L13 125L11 126L11 128L10 130L4 133L3 138L-1 144L-1 154L1 156L3 162L-5 161L-6 162L-10 161L-12 162L-18 159L-15 154L-12 153L-12 142L-20 149L-21 152L-27 153L-30 149L-33 148L-36 150L-39 152L-45 153L-49 150L-55 148L-57 145L-64 143L-68 141L-76 145L-78 144L-81 145L-83 144L-85 146L-86 150L-89 151L-90 155L-98 157L-100 159L-105 154L-106 150L-107 151L-110 148L-113 149L-114 149L-119 145L-122 141L-124 135L-124 129L-121 124L-120 118L-122 118L-123 120L-164 118L-165 99L-173 90L-165 89L-166 77L-167 77L-171 67L-171 64L-169 62L-171 58L-171 57L-177 54L-175 51L-169 49L-168 45Z"/><path d="M147 -267L146 -264L147 -264L149 -267L149 -264L150 -265L150 -263L151 -265L151 -263L152 -265L153 -264L153 -265L154 -266L155 -265L153 -261L155 -261L156 -263L156 -261L157 -264L159 -264L157 -261L158 -259L159 -260L159 -259L160 -261L162 -259L163 -263L164 -263L163 -256L165 -261L165 -257L165 -259L165 -257L165 -259L167 -260L167 -256L165 -254L166 -252L165 -249L165 -244L161 -242L164 -240L162 -232L160 -230L159 -230L158 -227L159 -227L159 -223L157 -223L157 -221L153 -219L155 -215L153 -214L153 -209L151 -208L150 -203L147 -202L147 -199L145 -197L143 -190L138 -185L137 -180L134 -178L132 -173L129 -171L127 -172L104 -153L108 -151L113 -152L115 -148L119 -146L118 -144L115 -143L117 -138L114 -136L115 -134L112 -132L113 -127L110 -128L108 -125L106 -120L103 -118L98 -117L94 -114L94 -106L89 -98L91 -95L95 -92L93 -82L92 -77L90 -76L85 -66L81 -64L74 -55L70 -41L-82 -53L-84 -52L-85 -56L-91 -58L-90 -60L-94 -64L-98 -65L-99 -67L-103 -68L-105 -77L-104 -82L-109 -88L-110 -95L-114 -102L-117 -104L-118 -108L-123 -114L-124 -119L-119 -125L-75 -225L-77 -225L-75 -229L-71 -231L-68 -235L-76 -232L-78 -232L-82 -231L-84 -232L-83 -235L-86 -235L-90 -238L-91 -241L-93 -242L-93 -243L-99 -243L-99 -244L-102 -244L-103 -247L-105 -246L-106 -248L-112 -251L-113 -258L-117 -255L-123 -260L-123 -264L-129 -269L-130 -275L-133 -277L-134 -316L-132 -315L-130 -315L-129 -318L-124 -317L-124 -320L-125 -322L-122 -322L-120 -325L-117 -324L-116 -323L-113 -323L-113 -327L-111 -326L-107 -328L-102 -328L-99 -333L-96 -335L-95 -334L-91 -336L-90 -333L-87 -333L-84 -332L-83 -333L-80 -334L-79 -333L-76 -334L-65 -331L-64 -332L-64 -336L-67 -340L-67 -341L-69 -342L-68 -344L-66 -344L-65 -348L-59 -345L-51 -346L-50 -348L-41 -350L-37 -340L-38 -337L-37 -334L-36 -330L-26 -329L-23 -326L-22 -326L-21 -322L-19 -323L-15 -320L-14 -321L-13 -320L-12 -321L-11 -320L-11 -320L-11 -319L-8 -319L-8 -316L-5 -316L-5 -314L-6 -314L-5 -309L2 -303L0 -295L6 -282L8 -282L12 -278L12 -274L13 -271L16 -271L15 -264L17 -265L19 -264L18 -259L20 -258L25 -257L26 -255L27 -255L28 -258L29 -256L30 -257L33 -257L35 -259L36 -266L46 -283L50 -283L53 -287L59 -290L62 -293L65 -300L71 -303L73 -303L74 -300L74 -294L81 -294L83 -295L89 -286L100 -280L112 -279L113 -277L111 -273L122 -269L122 -268L124 -272L126 -271L126 -269L126 -272L127 -270L128 -271L129 -272L131 -268L132 -271L133 -271L134 -267L135 -271L135 -269L138 -271L139 -269L140 -270L140 -268L142 -269L141 -266L143 -269L144 -266L144 -267L147 -267Z"/><path d="M376 -104L380 -102L381 -100L376 -97L377 -92L374 -91L372 -88L376 -88L376 -83L380 -79L389 -84L389 -88L391 -89L393 -89L394 -91L397 -91L399 -93L404 -92L415 -95L416 -101L417 -100L421 -102L425 -102L428 -98L431 -98L431 -87L424 -64L416 -67L410 -64L409 -66L406 -66L401 -63L401 -62L397 -60L398 -58L393 -57L389 -54L387 -55L383 -55L381 -53L378 -56L376 -55L376 -57L375 -56L373 -60L369 -61L369 -63L365 -62L364 -62L362 -66L357 -58L355 -58L351 -54L349 -59L350 -62L345 -62L345 -63L345 -66L343 -66L342 -62L338 -67L334 -67L332 -69L328 -69L327 -73L324 -74L317 -70L317 -67L312 -66L313 -64L311 -61L307 -59L304 -61L302 -53L300 -53L295 -50L292 -51L294 -58L291 -60L288 -66L286 -66L285 -67L283 -68L284 -69L278 -69L281 -71L286 -77L288 -76L289 -78L290 -77L291 -81L296 -83L297 -91L294 -93L295 -97L293 -100L297 -102L302 -102L304 -101L318 -104L326 -98L326 -95L330 -94L331 -90L333 -92L334 -91L335 -93L340 -96L343 -93L347 -94L348 -95L350 -91L353 -92L355 -91L356 -93L357 -92L360 -96L363 -95L364 -98L368 -100L369 -103L371 -103L374 -105L376 -104Z"/><path d="M269 -216L272 -213L279 -213L280 -211L280 -209L276 -202L279 -199L278 -197L278 -194L281 -193L279 -191L281 -188L280 -185L284 -185L283 -183L284 -182L281 -172L282 -170L280 -167L281 -167L280 -165L283 -160L288 -157L289 -146L288 -145L289 -137L288 -136L291 -129L291 -124L293 -120L299 -118L300 -116L301 -117L300 -115L300 -112L298 -109L297 -102L293 -100L295 -97L294 -93L297 -91L296 -83L291 -81L291 -78L289 -78L288 -76L286 -77L281 -71L277 -69L274 -63L269 -62L267 -56L257 -55L251 -50L246 -49L245 -47L241 -49L240 -52L237 -53L233 -52L228 -55L221 -51L219 -48L221 -43L224 -41L223 -39L224 -37L223 -35L221 -35L218 -27L215 -27L213 -22L210 -22L208 -24L204 -21L202 -22L200 -20L200 -18L194 -14L191 -16L187 -17L182 -22L182 -25L183 -26L179 -34L175 -33L174 -31L170 -31L170 -32L172 -35L173 -43L173 -48L174 -50L173 -53L171 -54L169 -64L170 -68L174 -72L175 -77L179 -83L181 -93L184 -97L194 -100L197 -103L200 -102L203 -106L209 -109L210 -112L215 -117L223 -119L229 -116L234 -118L239 -118L241 -120L243 -128L242 -131L238 -135L237 -146L243 -153L244 -157L243 -163L241 -167L240 -169L243 -174L240 -177L240 -180L246 -188L247 -194L251 -200L252 -199L258 -200L261 -203L260 -204L263 -205L267 -210L266 -217L267 -218L269 -216Z"/><path d="M27 274L38 278L41 277L45 277L48 279L54 280L56 283L56 284L58 285L59 283L71 284L75 283L77 287L81 288L85 296L84 298L84 301L86 303L84 307L91 314L90 316L92 318L94 319L91 324L91 327L97 327L98 326L99 327L108 327L110 329L108 335L109 337L112 335L114 337L116 335L118 339L118 340L119 341L121 341L117 347L115 347L115 349L112 351L108 359L94 360L85 366L76 360L76 361L75 360L72 362L71 361L71 362L69 361L67 362L67 363L62 360L62 361L60 362L58 366L55 366L54 367L53 366L53 367L50 366L46 368L45 370L46 375L42 376L42 378L40 374L31 375L24 371L14 370L11 368L2 370L-2 366L-8 367L-10 366L-13 363L-13 361L-15 359L-15 355L-16 351L-18 351L-19 349L-21 349L-21 351L-21 347L-24 349L-23 350L-26 349L-28 350L-29 352L-33 350L-33 346L-29 339L-29 334L-25 319L-27 314L-21 309L-18 297L-13 293L-10 284L5 275L12 276L14 275L16 276L22 276L23 277L24 277L25 274L27 274Z"/><path d="M204 293L202 295L199 295L195 292L197 285L204 282L205 283L210 281L212 278L211 276L208 276L207 275L204 277L201 276L197 270L200 270L206 267L210 267L221 262L222 263L226 262L226 263L234 261L236 261L236 263L238 263L242 260L256 254L254 251L257 248L256 247L258 242L258 240L261 237L259 235L263 234L266 230L270 233L269 239L280 242L284 241L287 243L285 249L286 251L287 261L282 264L270 268L264 274L263 278L264 280L266 279L262 283L263 285L261 284L251 284L238 285L236 284L239 279L237 278L233 281L236 283L235 285L226 287L223 287L226 287L220 283L215 285L215 284L211 287L210 287L210 285L207 286L209 284L208 284L207 285L206 284L206 286L200 288L199 291L201 290L201 291L200 292L201 291L200 293L203 291L202 292L204 293ZM210 288L214 290L209 290L208 291L207 290L210 288ZM220 287L216 287L217 287L219 287L218 286L220 287ZM235 280L235 281L233 281L235 280Z"/><path d="M27 498L25 498L26 500L27 499L26 501L23 502L22 505L26 510L26 513L21 518L13 537L1 548L-5 552L-6 551L-8 551L-8 549L-7 547L-6 548L-6 540L-6 538L-3 535L-1 536L1 533L2 529L3 530L5 527L5 529L7 531L9 532L10 530L14 522L12 517L13 513L11 513L9 516L9 517L11 519L6 521L3 525L-5 524L-11 518L-13 511L-18 507L-21 507L-30 500L-33 496L-38 495L-42 491L-44 492L-48 491L-51 485L-56 480L-58 481L-58 483L-59 483L-63 486L-66 486L-66 479L-85 462L-91 461L-95 467L-102 466L-102 465L-104 464L-97 459L-96 455L-89 450L-82 443L-80 437L-76 436L-75 434L-73 432L-72 429L-70 429L-66 425L-66 422L-63 422L-63 419L-60 419L-59 420L-58 418L-61 416L-57 414L-57 413L-55 414L-54 412L-53 412L-51 409L-47 406L-45 407L-45 406L-43 406L-44 404L-41 404L-38 398L-37 399L-35 399L-35 397L-33 398L-33 396L-31 397L-29 395L-27 396L-27 395L-25 396L-23 391L-21 392L-19 390L-16 388L-13 390L-11 389L-10 390L-9 389L-7 390L-7 388L-5 388L-4 387L-2 388L-3 390L0 390L1 388L1 389L3 389L4 387L4 388L5 388L5 390L6 389L6 390L8 389L12 392L12 391L17 391L18 390L19 392L21 393L21 391L22 391L22 392L23 393L24 392L26 393L28 393L29 394L28 395L31 398L31 397L33 398L33 397L37 397L38 399L40 399L41 401L42 400L46 404L50 406L60 419L67 420L67 421L69 420L71 422L72 420L73 422L76 421L76 422L78 421L79 422L81 421L82 425L80 425L78 428L77 428L76 433L77 434L75 436L76 437L75 439L73 439L73 440L72 439L71 441L74 443L72 441L76 439L82 443L75 454L67 472L57 487L46 498L31 508L26 513L28 507L26 505L32 506L33 504L31 504L36 503L40 498L41 500L41 496L43 497L46 495L48 491L48 486L49 487L52 485L52 482L57 480L59 478L58 468L60 469L60 467L61 469L60 470L62 471L62 466L61 464L60 464L59 467L53 468L53 470L50 469L51 466L48 466L46 464L46 460L45 459L44 465L45 466L45 467L47 467L47 469L49 469L48 471L47 469L45 471L45 478L44 475L42 476L43 481L40 482L41 486L37 488L37 491L30 492L28 494L27 501L27 498Z"/><path d="M-12 374L-10 366L-7 368L-2 366L2 370L11 368L14 370L24 371L31 375L40 374L42 378L42 376L46 375L45 370L46 368L50 366L53 367L53 366L54 367L55 366L58 366L60 362L62 361L62 360L67 363L67 362L69 361L71 362L71 361L72 362L75 360L76 361L76 360L85 366L94 360L107 359L108 359L108 364L110 365L106 374L106 378L108 379L107 382L107 385L109 385L108 388L111 388L111 390L110 389L108 391L108 393L110 393L107 397L109 400L107 401L108 401L109 407L107 408L107 415L104 421L105 422L103 425L92 432L82 443L76 439L72 441L74 443L72 442L71 440L73 440L73 439L75 439L76 437L76 436L75 436L77 434L76 433L77 428L78 428L80 425L82 425L81 421L79 422L78 421L76 422L76 421L73 422L72 420L71 422L69 420L67 421L67 420L60 419L50 406L46 404L42 400L41 401L40 399L38 399L37 397L33 397L33 398L31 397L31 398L28 395L29 394L28 393L26 393L24 392L23 393L22 392L22 391L21 391L21 393L19 392L18 390L17 391L12 391L12 392L8 389L6 390L6 389L5 390L5 388L4 388L4 387L3 389L1 389L1 388L0 390L-3 390L-2 388L-4 387L-5 388L-7 388L-7 390L-9 389L-10 390L-11 389L-15 389L-14 387L-14 386L-13 386L-14 385L-11 383L-12 381L-11 381L-13 378L-12 374ZM112 394L114 396L110 403L111 404L109 406L109 402L110 401L109 400L110 398L109 396L112 394Z"/><path d="M358 -49L367 -44L372 -42L379 -38L380 -38L382 -34L387 -31L389 -31L390 -27L393 -27L394 -25L384 -19L372 -1L368 1L365 0L364 2L357 -3L357 -8L355 -9L354 -12L351 -15L352 -20L355 -20L357 -18L361 -20L360 -27L363 -29L361 -37L357 -39L358 -42L356 -43L357 -46L356 -48L357 -49L358 -49Z"/><path d="M166 307L165 310L162 311L162 310L160 310L160 311L157 311L147 317L145 321L126 335L124 336L124 339L120 343L121 341L119 341L118 340L118 339L116 335L114 337L112 335L110 338L108 336L109 331L110 329L108 327L99 327L98 326L97 327L91 327L91 324L94 319L92 318L90 316L91 314L84 307L86 303L84 301L84 298L85 296L84 295L83 290L77 287L75 283L71 284L59 283L58 285L56 284L56 283L54 280L48 279L45 277L35 277L34 276L31 276L26 274L24 277L23 277L22 276L16 276L14 275L12 276L5 275L3 277L2 276L18 264L21 259L26 254L26 249L29 248L31 245L31 239L37 234L37 230L38 227L43 220L50 217L52 212L60 209L62 206L64 206L67 208L78 210L86 209L88 211L92 210L91 214L93 218L94 219L97 215L99 215L99 221L101 222L103 215L112 214L116 215L116 212L119 215L122 214L123 212L124 214L125 211L129 211L131 212L134 210L135 212L140 216L139 222L142 224L143 227L141 229L140 233L142 235L143 240L146 245L145 246L151 245L152 246L153 245L154 247L157 248L157 251L154 253L153 257L155 261L152 263L155 264L153 265L152 268L153 271L159 274L160 277L158 278L161 280L160 283L166 282L166 284L171 281L172 282L173 281L174 282L175 280L176 281L175 279L173 279L176 277L176 275L177 275L177 277L179 276L179 277L180 277L181 275L183 277L189 273L197 271L198 271L201 276L204 277L207 275L208 276L211 276L212 277L210 281L205 283L204 282L197 285L197 290L195 291L199 295L196 295L195 294L191 296L192 297L190 298L188 298L187 300L183 301L183 306L180 306L179 305L173 304L166 307ZM185 308L182 309L182 308L185 303L187 305L187 306L186 307L187 308L187 309L185 308Z"/><path d="M145 -63L144 -60L147 -60L147 -59L150 -57L149 -55L151 -52L153 -52L156 -50L156 -48L154 -44L157 -42L158 -36L160 -33L164 -33L165 -32L168 -33L169 -31L174 -31L176 -33L176 -31L175 -29L173 -28L173 -26L164 -21L164 -19L163 -18L162 -15L160 -13L158 -8L154 -5L158 0L167 3L162 3L162 5L160 6L161 7L160 9L165 10L160 13L161 21L163 23L163 25L165 24L162 27L163 33L162 36L166 35L160 37L160 34L159 33L158 37L151 36L146 40L142 42L140 42L139 44L137 43L135 44L134 42L132 42L132 40L131 40L130 42L131 46L130 49L126 45L123 45L121 43L118 45L118 41L112 44L110 40L108 45L108 39L105 37L105 35L102 32L99 36L97 35L96 32L93 34L90 40L90 44L77 36L68 33L68 29L70 26L70 24L72 22L66 26L63 34L60 33L60 29L58 28L61 23L60 18L59 17L60 10L58 6L60 2L58 1L58 -1L61 -11L60 -16L62 -19L61 -21L65 -28L66 -34L73 -47L74 -55L81 -64L85 -66L90 -76L92 -77L95 -92L91 -95L89 -98L94 -106L94 -114L98 -117L103 -118L106 -120L107 -124L110 -128L113 -127L112 -132L115 -134L114 -136L117 -138L115 -143L118 -144L119 -146L114 -149L113 -152L108 -151L104 -153L106 -154L108 -153L109 -156L113 -157L118 -155L125 -155L126 -152L128 -152L134 -148L137 -130L133 -112L130 -108L129 -108L128 -107L130 -104L132 -105L134 -104L134 -103L132 -101L134 -101L134 -98L135 -99L136 -95L137 -96L138 -95L138 -94L140 -93L144 -86L146 -85L148 -88L155 -89L157 -87L158 -85L156 -79L150 -77L147 -72L147 -66L146 -65L145 -63Z"/><path d="M138 113L115 113L115 108L117 105L116 104L117 99L136 99L136 100L138 102L137 111L138 113Z"/></g><g><circle cx="171" cy="288" r="2.7" fill="#2F75B5" fill-opacity="0.39"/><circle cx="147" cy="295" r="2.7" fill="#2F75B5" fill-opacity="0.39"/><circle cx="115" cy="288" r="2.7" fill="#2F75B5" fill-opacity="0.39"/><circle cx="309" cy="184" r="2.7" fill="#2F75B5" fill-opacity="0.39"/><circle cx="182" cy="161" r="2.7" fill="#2F75B5" fill-opacity="0.39"/><circle cx="97" cy="236" r="2.7" fill="#2F75B5" fill-opacity="0.39"/><circle cx="319" cy="128" r="2.7" fill="#2F75B5" fill-opacity="0.39"/><circle cx="136" cy="266" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="133" cy="254" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="129" cy="247" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="129" cy="243" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="259" cy="210" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="256" cy="210" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="206" cy="214" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="154" cy="150" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="147" cy="150" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="361" cy="1" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="354" cy="12" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="344" cy="16" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="340" cy="20" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="217" cy="273" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="221" cy="273" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="104" cy="247" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="101" cy="228" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="111" cy="232" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="111" cy="236" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="115" cy="247" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="263" cy="240" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="252" cy="240" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="252" cy="243" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="245" cy="251" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="83" cy="348" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="157" cy="154" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="136" cy="135" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="273" cy="120" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="221" cy="221" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="83" cy="236" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="83" cy="240" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="80" cy="247" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="97" cy="269" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="316" cy="158" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="323" cy="128" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="206" cy="228" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="210" cy="228" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="214" cy="228" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="252" cy="273" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="284" cy="195" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="111" cy="281" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="140" cy="247" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="175" cy="247" r="2.8" fill="#2F75B5" fill-opacity="0.40"/><circle cx="259" cy="184" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="256" cy="206" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="203" cy="225" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="133" cy="292" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="168" cy="158" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="147" cy="146" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="143" cy="154" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="309" cy="57" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="302" cy="68" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="280" cy="102" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="270" cy="161" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="104" cy="232" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="266" cy="240" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="154" cy="146" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="273" cy="161" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="133" cy="281" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="323" cy="132" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="221" cy="281" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="206" cy="221" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="224" cy="202" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="168" cy="295" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="330" cy="24" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="309" cy="46" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="305" cy="61" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="284" cy="94" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="273" cy="132" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="273" cy="146" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="273" cy="150" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="273" cy="154" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="266" cy="176" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="245" cy="254" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="192" cy="173" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="312" cy="161" r="2.9" fill="#2F75B5" fill-opacity="0.41"/><circle cx="192" cy="281" r="3.0" fill="#2F75B5" fill-opacity="0.41"/><circle cx="175" cy="266" r="3.0" fill="#2F75B5" fill-opacity="0.41"/><circle cx="192" cy="240" r="3.0" fill="#2F75B5" fill-opacity="0.41"/><circle cx="270" cy="243" r="3.0" fill="#2F75B5" fill-opacity="0.41"/><circle cx="333" cy="16" r="3.0" fill="#2F75B5" fill-opacity="0.41"/><circle cx="333" cy="5" r="3.0" fill="#2F75B5" fill-opacity="0.41"/><circle cx="242" cy="258" r="3.0" fill="#2F75B5" fill-opacity="0.41"/><circle cx="157" cy="292" r="3.0" fill="#2F75B5" fill-opacity="0.41"/><circle cx="221" cy="217" r="3.0" fill="#2F75B5" fill-opacity="0.41"/><circle cx="259" cy="214" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="178" cy="262" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="182" cy="258" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="189" cy="173" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="347" cy="16" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="337" cy="20" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="309" cy="42" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="305" cy="65" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="280" cy="98" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="277" cy="135" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="270" cy="169" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="185" cy="254" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="266" cy="243" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="118" cy="254" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="256" cy="240" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="136" cy="132" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="122" cy="117" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="217" cy="221" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="83" cy="254" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="87" cy="258" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="90" cy="262" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="94" cy="266" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="319" cy="146" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="319" cy="143" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="224" cy="281" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="206" cy="191" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="168" cy="161" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="326" cy="24" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="298" cy="79" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="263" cy="243" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="133" cy="269" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="115" cy="243" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="259" cy="240" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="147" cy="139" r="3.0" fill="#2F75B5" fill-opacity="0.42"/><circle cx="196" cy="236" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="150" cy="146" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="150" cy="161" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="284" cy="91" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="277" cy="113" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="277" cy="117" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="273" cy="139" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="263" cy="176" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="94" cy="355" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="97" cy="228" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="333" cy="9" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="140" cy="288" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="80" cy="251" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="312" cy="173" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="133" cy="240" r="3.1" fill="#2F75B5" fill-opacity="0.42"/><circle cx="125" cy="266" r="3.1" fill="#2F75B5" fill-opacity="0.43"/><circle cx="192" cy="180" r="3.1" fill="#2F75B5" fill-opacity="0.43"/><circle cx="312" cy="38" r="3.1" fill="#2F75B5" fill-opacity="0.43"/><circle cx="273" cy="143" r="3.1" fill="#2F75B5" fill-opacity="0.43"/><circle cx="143" cy="139" r="3.1" fill="#2F75B5" fill-opacity="0.43"/><circle cx="312" cy="165" r="3.1" fill="#2F75B5" fill-opacity="0.43"/><circle cx="164" cy="247" r="3.1" fill="#2F75B5" fill-opacity="0.43"/><circle cx="273" cy="254" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="309" cy="199" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="143" cy="158" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="147" cy="161" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="323" cy="27" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="319" cy="27" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="295" cy="79" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="101" cy="355" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="316" cy="154" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="319" cy="139" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="252" cy="214" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="133" cy="295" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="302" cy="199" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="302" cy="76" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="273" cy="124" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="266" cy="173" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="136" cy="281" r="3.2" fill="#2F75B5" fill-opacity="0.43"/><circle cx="115" cy="292" r="3.2" fill="#2F75B5" fill-opacity="0.44"/><circle cx="316" cy="150" r="3.2" fill="#2F75B5" fill-opacity="0.44"/><circle cx="178" cy="284" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="305" cy="202" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="245" cy="217" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="164" cy="158" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="249" cy="254" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="101" cy="243" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="263" cy="180" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="263" cy="247" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="101" cy="240" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="147" cy="310" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="214" cy="206" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="199" cy="184" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="129" cy="266" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="203" cy="221" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="316" cy="31" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="277" cy="109" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="133" cy="273" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="122" cy="258" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="122" cy="106" r="3.3" fill="#2F75B5" fill-opacity="0.44"/><circle cx="245" cy="277" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="161" cy="284" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="192" cy="176" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="175" cy="161" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="147" cy="143" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="333" cy="20" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="273" cy="158" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="259" cy="251" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="147" cy="273" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="256" cy="221" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="249" cy="258" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="277" cy="240" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="108" cy="281" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="273" cy="128" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="252" cy="254" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="309" cy="191" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="270" cy="240" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="273" cy="240" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="129" cy="269" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="97" cy="240" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="235" cy="273" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="83" cy="225" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="133" cy="243" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="210" cy="199" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="182" cy="165" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="157" cy="150" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="242" cy="262" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="83" cy="228" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="140" cy="135" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="147" cy="277" r="3.4" fill="#2F75B5" fill-opacity="0.45"/><circle cx="136" cy="277" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="206" cy="217" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="125" cy="292" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="80" cy="225" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="164" cy="243" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="238" cy="206" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="280" cy="221" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="104" cy="243" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="217" cy="214" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="161" cy="303" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="101" cy="344" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="118" cy="292" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="150" cy="143" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="256" cy="251" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="147" cy="266" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="111" cy="336" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="129" cy="292" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="171" cy="161" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="108" cy="247" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="305" cy="214" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="73" cy="340" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="217" cy="217" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="129" cy="240" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="147" cy="243" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="259" cy="206" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="206" cy="195" r="3.5" fill="#2F75B5" fill-opacity="0.46"/><circle cx="273" cy="184" r="3.6" fill="#2F75B5" fill-opacity="0.46"/><circle cx="189" cy="247" r="3.6" fill="#2F75B5" fill-opacity="0.46"/><circle cx="147" cy="299" r="3.6" fill="#2F75B5" fill-opacity="0.46"/><circle cx="136" cy="295" r="3.6" fill="#2F75B5" fill-opacity="0.46"/><circle cx="199" cy="187" r="3.6" fill="#2F75B5" fill-opacity="0.46"/><circle cx="277" cy="106" r="3.6" fill="#2F75B5" fill-opacity="0.46"/><circle cx="129" cy="128" r="3.6" fill="#2F75B5" fill-opacity="0.46"/><circle cx="122" cy="109" r="3.6" fill="#2F75B5" fill-opacity="0.46"/><circle cx="136" cy="243" r="3.6" fill="#2F75B5" fill-opacity="0.46"/><circle cx="270" cy="180" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="305" cy="199" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="154" cy="295" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="245" cy="258" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="94" cy="236" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="115" cy="251" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="133" cy="132" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="147" cy="269" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="129" cy="318" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="309" cy="187" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="111" cy="251" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="125" cy="124" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="133" cy="277" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="150" cy="243" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="168" cy="247" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="175" cy="251" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="108" cy="228" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="270" cy="258" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="129" cy="322" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="150" cy="307" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="171" cy="247" r="3.6" fill="#2F75B5" fill-opacity="0.47"/><circle cx="235" cy="266" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="312" cy="169" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="319" cy="124" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="157" cy="307" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="125" cy="240" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="115" cy="254" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="147" cy="247" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="104" cy="277" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="164" cy="154" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="108" cy="284" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="157" cy="243" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="161" cy="243" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="210" cy="210" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="196" cy="180" r="3.7" fill="#2F75B5" fill-opacity="0.47"/><circle cx="87" cy="232" r="3.7" fill="#2F75B5" fill-opacity="0.48"/><circle cx="298" cy="228" r="3.7" fill="#2F75B5" fill-opacity="0.48"/><circle cx="118" cy="333" r="3.7" fill="#2F75B5" fill-opacity="0.48"/><circle cx="97" cy="348" r="3.7" fill="#2F75B5" fill-opacity="0.48"/><circle cx="312" cy="184" r="3.7" fill="#2F75B5" fill-opacity="0.48"/><circle cx="118" cy="258" r="3.7" fill="#2F75B5" fill-opacity="0.48"/><circle cx="143" cy="277" r="3.7" fill="#2F75B5" fill-opacity="0.48"/><circle cx="312" cy="176" r="3.7" fill="#2F75B5" fill-opacity="0.48"/><circle cx="161" cy="281" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="192" cy="236" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="291" cy="83" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="101" cy="359" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="221" cy="284" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="199" cy="225" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="111" cy="284" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="125" cy="262" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="150" cy="262" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="122" cy="113" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="125" cy="106" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="242" cy="277" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="143" cy="295" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="203" cy="191" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="330" cy="20" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="147" cy="281" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="154" cy="243" r="3.8" fill="#2F75B5" fill-opacity="0.48"/><circle cx="298" cy="202" r="3.8" fill="#2F75B5" fill-opacity="0.49"/><circle cx="125" cy="322" r="3.8" fill="#2F75B5" fill-opacity="0.49"/><circle cx="90" cy="359" r="3.8" fill="#2F75B5" fill-opacity="0.49"/><circle cx="231" cy="266" r="3.8" fill="#2F75B5" fill-opacity="0.49"/><circle cx="143" cy="247" r="3.8" fill="#2F75B5" fill-opacity="0.49"/><circle cx="147" cy="303" r="3.9" fill="#2F75B5" fill-opacity="0.49"/><circle cx="189" cy="169" r="3.9" fill="#2F75B5" fill-opacity="0.49"/><circle cx="249" cy="247" r="3.9" fill="#2F75B5" fill-opacity="0.49"/><circle cx="266" cy="184" r="3.9" fill="#2F75B5" fill-opacity="0.49"/><circle cx="259" cy="187" r="3.9" fill="#2F75B5" fill-opacity="0.49"/><circle cx="312" cy="35" r="3.9" fill="#2F75B5" fill-opacity="0.49"/><circle cx="238" cy="262" r="3.9" fill="#2F75B5" fill-opacity="0.49"/><circle cx="76" cy="221" r="3.9" fill="#2F75B5" fill-opacity="0.49"/><circle cx="101" cy="336" r="3.9" fill="#2F75B5" fill-opacity="0.49"/><circle cx="136" cy="273" r="3.9" fill="#2F75B5" fill-opacity="0.50"/><circle cx="316" cy="180" r="3.9" fill="#2F75B5" fill-opacity="0.50"/><circle cx="270" cy="165" r="3.9" fill="#2F75B5" fill-opacity="0.50"/><circle cx="161" cy="310" r="3.9" fill="#2F75B5" fill-opacity="0.50"/><circle cx="302" cy="202" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="270" cy="184" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="122" cy="240" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="291" cy="199" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="277" cy="191" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="319" cy="135" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="280" cy="243" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="185" cy="251" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="273" cy="187" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="122" cy="292" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="97" cy="355" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="90" cy="232" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="263" cy="184" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="171" cy="269" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="178" cy="251" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="171" cy="266" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="94" cy="351" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="161" cy="288" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="302" cy="210" r="4.0" fill="#2F75B5" fill-opacity="0.50"/><circle cx="161" cy="299" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="136" cy="314" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="168" cy="277" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="140" cy="295" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="298" cy="199" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="309" cy="195" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="111" cy="333" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="287" cy="87" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="256" cy="191" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="217" cy="206" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="140" cy="277" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="263" cy="273" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="280" cy="191" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="252" cy="221" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="122" cy="325" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="154" cy="258" r="4.1" fill="#2F75B5" fill-opacity="0.51"/><circle cx="280" cy="236" r="4.2" fill="#2F75B5" fill-opacity="0.51"/><circle cx="196" cy="273" r="4.2" fill="#2F75B5" fill-opacity="0.51"/><circle cx="182" cy="254" r="4.2" fill="#2F75B5" fill-opacity="0.51"/><circle cx="189" cy="240" r="4.2" fill="#2F75B5" fill-opacity="0.52"/><circle cx="302" cy="214" r="4.2" fill="#2F75B5" fill-opacity="0.52"/><circle cx="238" cy="210" r="4.2" fill="#2F75B5" fill-opacity="0.52"/><circle cx="309" cy="50" r="4.2" fill="#2F75B5" fill-opacity="0.52"/><circle cx="224" cy="225" r="4.2" fill="#2F75B5" fill-opacity="0.52"/><circle cx="150" cy="288" r="4.3" fill="#2F75B5" fill-opacity="0.52"/><circle cx="90" cy="348" r="4.3" fill="#2F75B5" fill-opacity="0.52"/><circle cx="122" cy="329" r="4.3" fill="#2F75B5" fill-opacity="0.52"/><circle cx="182" cy="251" r="4.3" fill="#2F75B5" fill-opacity="0.53"/><circle cx="147" cy="262" r="4.3" fill="#2F75B5" fill-opacity="0.53"/><circle cx="284" cy="199" r="4.3" fill="#2F75B5" fill-opacity="0.53"/><circle cx="319" cy="120" r="4.4" fill="#2F75B5" fill-opacity="0.53"/><circle cx="295" cy="232" r="4.4" fill="#2F75B5" fill-opacity="0.53"/><circle cx="221" cy="225" r="4.4" fill="#2F75B5" fill-opacity="0.53"/><circle cx="185" cy="281" r="4.4" fill="#2F75B5" fill-opacity="0.54"/><circle cx="287" cy="199" r="4.4" fill="#2F75B5" fill-opacity="0.54"/><circle cx="101" cy="340" r="4.4" fill="#2F75B5" fill-opacity="0.54"/><circle cx="291" cy="228" r="4.4" fill="#2F75B5" fill-opacity="0.54"/><circle cx="252" cy="217" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="185" cy="165" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="284" cy="232" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="266" cy="269" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="125" cy="120" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="196" cy="232" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="266" cy="266" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="154" cy="307" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="115" cy="333" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="164" cy="288" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="140" cy="273" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="125" cy="325" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="108" cy="336" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="302" cy="206" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="235" cy="262" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="189" cy="243" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="111" cy="288" r="4.5" fill="#2F75B5" fill-opacity="0.54"/><circle cx="210" cy="202" r="4.5" fill="#2F75B5" fill-opacity="0.55"/><circle cx="157" cy="303" r="4.6" fill="#2F75B5" fill-opacity="0.55"/><circle cx="168" cy="273" r="4.6" fill="#2F75B5" fill-opacity="0.55"/><circle cx="280" cy="254" r="4.6" fill="#2F75B5" fill-opacity="0.55"/><circle cx="263" cy="269" r="4.6" fill="#2F75B5" fill-opacity="0.55"/><circle cx="277" cy="251" r="4.6" fill="#2F75B5" fill-opacity="0.55"/><circle cx="125" cy="117" r="4.6" fill="#2F75B5" fill-opacity="0.55"/><circle cx="270" cy="217" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="287" cy="221" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="277" cy="243" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="94" cy="348" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="150" cy="292" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="101" cy="273" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="238" cy="281" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="256" cy="195" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="133" cy="318" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="157" cy="284" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="199" cy="273" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="154" cy="292" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="224" cy="206" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="118" cy="329" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="178" cy="161" r="4.7" fill="#2F75B5" fill-opacity="0.56"/><circle cx="295" cy="199" r="4.8" fill="#2F75B5" fill-opacity="0.56"/><circle cx="161" cy="292" r="4.8" fill="#2F75B5" fill-opacity="0.56"/><circle cx="273" cy="217" r="4.8" fill="#2F75B5" fill-opacity="0.57"/><circle cx="199" cy="228" r="4.8" fill="#2F75B5" fill-opacity="0.57"/><circle cx="291" cy="221" r="4.8" fill="#2F75B5" fill-opacity="0.57"/><circle cx="231" cy="206" r="4.8" fill="#2F75B5" fill-opacity="0.57"/><circle cx="140" cy="314" r="4.9" fill="#2F75B5" fill-opacity="0.57"/><circle cx="277" cy="247" r="4.9" fill="#2F75B5" fill-opacity="0.57"/><circle cx="277" cy="258" r="4.9" fill="#2F75B5" fill-opacity="0.57"/><circle cx="228" cy="277" r="4.9" fill="#2F75B5" fill-opacity="0.57"/><circle cx="284" cy="221" r="4.9" fill="#F1B73A" fill-opacity="0.58"/><circle cx="242" cy="210" r="4.9" fill="#F1B73A" fill-opacity="0.58"/><circle cx="235" cy="277" r="4.9" fill="#F1B73A" fill-opacity="0.58"/><circle cx="263" cy="217" r="4.9" fill="#F1B73A" fill-opacity="0.58"/><circle cx="277" cy="217" r="4.9" fill="#F1B73A" fill-opacity="0.58"/><circle cx="295" cy="221" r="4.9" fill="#F1B73A" fill-opacity="0.58"/><circle cx="90" cy="351" r="5.0" fill="#F1B73A" fill-opacity="0.58"/><circle cx="143" cy="288" r="5.0" fill="#F1B73A" fill-opacity="0.58"/><circle cx="231" cy="277" r="5.0" fill="#F1B73A" fill-opacity="0.58"/><circle cx="224" cy="277" r="5.0" fill="#F1B73A" fill-opacity="0.58"/><circle cx="217" cy="210" r="5.0" fill="#F1B73A" fill-opacity="0.58"/><circle cx="270" cy="266" r="5.0" fill="#F1B73A" fill-opacity="0.58"/><circle cx="147" cy="292" r="5.0" fill="#F1B73A" fill-opacity="0.59"/><circle cx="80" cy="221" r="5.1" fill="#F1B73A" fill-opacity="0.59"/><circle cx="214" cy="273" r="5.1" fill="#F1B73A" fill-opacity="0.59"/><circle cx="161" cy="154" r="5.1" fill="#F1B73A" fill-opacity="0.59"/><circle cx="266" cy="217" r="5.1" fill="#F1B73A" fill-opacity="0.59"/><circle cx="245" cy="214" r="5.1" fill="#F1B73A" fill-opacity="0.59"/><circle cx="164" cy="295" r="5.1" fill="#F1B73A" fill-opacity="0.59"/><circle cx="249" cy="217" r="5.1" fill="#F1B73A" fill-opacity="0.59"/><circle cx="312" cy="180" r="5.1" fill="#F1B73A" fill-opacity="0.59"/><circle cx="203" cy="273" r="5.1" fill="#F1B73A" fill-opacity="0.59"/><circle cx="280" cy="217" r="5.1" fill="#F1B73A" fill-opacity="0.59"/><circle cx="140" cy="310" r="5.1" fill="#F1B73A" fill-opacity="0.59"/><circle cx="235" cy="206" r="5.1" fill="#F1B73A" fill-opacity="0.60"/><circle cx="178" cy="258" r="5.1" fill="#F1B73A" fill-opacity="0.60"/><circle cx="175" cy="288" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="298" cy="225" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="284" cy="236" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="97" cy="344" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="273" cy="258" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="214" cy="277" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="245" cy="210" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="206" cy="273" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="175" cy="262" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="270" cy="262" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="252" cy="195" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="178" cy="288" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="242" cy="281" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="164" cy="292" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="185" cy="284" r="5.2" fill="#F1B73A" fill-opacity="0.60"/><circle cx="291" cy="232" r="5.3" fill="#F1B73A" fill-opacity="0.60"/><circle cx="214" cy="210" r="5.3" fill="#F1B73A" fill-opacity="0.60"/><circle cx="287" cy="232" r="5.3" fill="#F1B73A" fill-opacity="0.61"/><circle cx="280" cy="195" r="5.3" fill="#F1B73A" fill-opacity="0.61"/><circle cx="217" cy="277" r="5.3" fill="#F1B73A" fill-opacity="0.61"/><circle cx="192" cy="277" r="5.3" fill="#F1B73A" fill-opacity="0.61"/><circle cx="143" cy="310" r="5.3" fill="#F1B73A" fill-opacity="0.61"/><circle cx="277" cy="254" r="5.3" fill="#F1B73A" fill-opacity="0.61"/><circle cx="136" cy="318" r="5.3" fill="#F1B73A" fill-opacity="0.61"/><circle cx="259" cy="217" r="5.3" fill="#F1B73A" fill-opacity="0.61"/><circle cx="280" cy="251" r="5.4" fill="#F1B73A" fill-opacity="0.62"/><circle cx="210" cy="273" r="5.4" fill="#F1B73A" fill-opacity="0.62"/><circle cx="245" cy="281" r="5.4" fill="#F1B73A" fill-opacity="0.62"/><circle cx="256" cy="217" r="5.5" fill="#F1B73A" fill-opacity="0.62"/><circle cx="295" cy="228" r="5.5" fill="#F1B73A" fill-opacity="0.62"/><circle cx="147" cy="288" r="5.5" fill="#F1B73A" fill-opacity="0.62"/><circle cx="150" cy="303" r="5.5" fill="#F1B73A" fill-opacity="0.62"/><circle cx="252" cy="277" r="5.5" fill="#F1B73A" fill-opacity="0.62"/><circle cx="157" cy="299" r="5.5" fill="#F1B73A" fill-opacity="0.63"/><circle cx="147" cy="307" r="5.5" fill="#F1B73A" fill-opacity="0.63"/><circle cx="210" cy="214" r="5.5" fill="#F1B73A" fill-opacity="0.63"/><circle cx="164" cy="281" r="5.5" fill="#F1B73A" fill-opacity="0.63"/><circle cx="157" cy="295" r="5.5" fill="#F1B73A" fill-opacity="0.63"/><circle cx="150" cy="284" r="5.5" fill="#F1B73A" fill-opacity="0.63"/><circle cx="221" cy="206" r="5.5" fill="#F1B73A" fill-opacity="0.63"/><circle cx="182" cy="284" r="5.5" fill="#F1B73A" fill-opacity="0.63"/><circle cx="154" cy="288" r="5.6" fill="#F1B73A" fill-opacity="0.63"/><circle cx="150" cy="299" r="5.6" fill="#F1B73A" fill-opacity="0.63"/><circle cx="171" cy="292" r="5.6" fill="#F1B73A" fill-opacity="0.63"/><circle cx="157" cy="288" r="5.6" fill="#F1B73A" fill-opacity="0.63"/><circle cx="249" cy="277" r="5.6" fill="#F1B73A" fill-opacity="0.63"/><circle cx="147" cy="284" r="5.6" fill="#F1B73A" fill-opacity="0.63"/><circle cx="104" cy="336" r="5.6" fill="#F1B73A" fill-opacity="0.64"/><circle cx="196" cy="277" r="5.6" fill="#F1B73A" fill-opacity="0.64"/><circle cx="140" cy="243" r="5.7" fill="#F1B73A" fill-opacity="0.64"/><circle cx="90" cy="355" r="5.7" fill="#F1B73A" fill-opacity="0.64"/><circle cx="150" cy="295" r="5.7" fill="#F1B73A" fill-opacity="0.64"/><circle cx="228" cy="206" r="5.7" fill="#F1B73A" fill-opacity="0.64"/><circle cx="238" cy="277" r="5.7" fill="#F1B73A" fill-opacity="0.65"/><circle cx="154" cy="303" r="5.8" fill="#F1B73A" fill-opacity="0.65"/><circle cx="221" cy="277" r="5.9" fill="#F1B73A" fill-opacity="0.66"/><circle cx="143" cy="284" r="5.9" fill="#F1B73A" fill-opacity="0.66"/><circle cx="259" cy="273" r="6.0" fill="#F1B73A" fill-opacity="0.67"/><circle cx="280" cy="240" r="6.0" fill="#F1B73A" fill-opacity="0.67"/><circle cx="161" cy="295" r="6.1" fill="#F1B73A" fill-opacity="0.68"/><circle cx="189" cy="281" r="6.2" fill="#F1B73A" fill-opacity="0.68"/><circle cx="256" cy="273" r="6.2" fill="#F1B73A" fill-opacity="0.68"/><circle cx="154" cy="299" r="6.6" fill="#C62828" fill-opacity="0.72"/><circle cx="302" cy="221" r="6.8" fill="#C62828" fill-opacity="0.73"/><circle cx="302" cy="217" r="7.1" fill="#C62828" fill-opacity="0.76"/><circle cx="168" cy="292" r="7.3" fill="#C62828" fill-opacity="0.78"/><circle cx="305" cy="217" r="7.3" fill="#C62828" fill-opacity="0.78"/><circle cx="143" cy="281" r="7.6" fill="#C62828" fill-opacity="0.80"/><circle cx="140" cy="281" r="7.8" fill="#C62828" fill-opacity="0.82"/><circle cx="298" cy="221" r="8.2" fill="#C62828" fill-opacity="0.85"/></g><g font-family="Barlow,sans-serif" font-size="11" fill="#1d1d1b" font-weight="600"><circle cx="302" cy="219" r="2.2" fill="#1d1d1b"/><text x="307" y="215">Vitória</text><circle cx="154" cy="299" r="2.2" fill="#1d1d1b"/><text x="159" y="295">São Paulo</text><circle cx="235" cy="283" r="2.2" fill="#1d1d1b"/><text x="240" y="279">Rio de Janeiro</text><circle cx="217" cy="209" r="2.2" fill="#1d1d1b"/><text x="222" y="205">Belo Horizonte</text><circle cx="144" cy="283" r="2.2" fill="#1d1d1b"/><text x="149" y="279">Campinas</text><circle cx="92" cy="346" r="2.2" fill="#1d1d1b"/><text x="97" y="342">Curitiba</text></g></svg>
+            <div class="lg"><span><i class="c-prog"></i>passagem</span><span><i class="c-conf"></i>rota frequente</span><span><i class="c-man"></i>base e clientes</span></div>
+          </div>
+          <div class="pn"><h5>Quadro da frota</h5>
+            <div class="kb">
+              <div><h6 class="c-disp">Disponível · 40</h6><p><span class="pl">2007</span><span class="pl">2016</span><span class="pl">2025</span><span class="pl">2022</span><span class="pl">2023</span><span class="pl">+35</span></p></div>
+              <div><h6 class="c-uso">Em viagem · 25</h6><p><span class="pl">1058</span><span class="pl">1003</span><span class="pl">1061</span><span class="pl">1052</span><span class="pl">1072</span><span class="pl">+20</span></p></div>
+              <div><h6 class="c-ope">Em operação · 24</h6><p><span class="pl">1023</span><span class="pl">1075</span><span class="pl">1054</span><span class="pl">1029</span><span class="pl">+20</span></p></div>
+              <div><h6 class="c-prog">Programado · 4</h6><p><span class="pl">1035</span><span class="pl">1063</span><span class="pl">1036</span><span class="pl">1015</span></p></div>
+            </div>
+            <p class="pnote">177 mil posições do rastreador nos últimos 30 dias, agrupadas por trecho. Mostra onde a frota realmente roda e para.</p>
+          </div>
+        </div>
+      </div></article>
+      <article class="slide" aria-label="Tela 3 de 8: Viagens e pontualidade"><div class="win">
+        <div class="wbar"><i></i><i></i><i></i><span>Viagens e pontualidade</span><em>CT-e da semana</em></div>
+        <div class="wbody">
+          <div class="pn full" style="overflow-x:auto"><h5>Entregas da semana</h5>
+            <table class="tb"><thead><tr><th>Frota</th><th>Rota</th><th>Previsão</th><th>Chegada</th><th>Resultado</th></tr></thead><tbody><tr><td>2015</td><td>Hortolândia/SP → São Caetano do Sul/SP</td><td>01/12 11:24</td><td>01/12 10:33</td><td><span class="ph c-disp">No prazo</span></td></tr><tr><td>1058</td><td>Serra/ES → Sumaré/SP</td><td>01/12 00:14</td><td>30/11 06:37</td><td><span class="ph c-disp">No prazo</span></td></tr><tr><td>2023</td><td>Jacareí/SP → Hortolândia/SP</td><td>01/12 06:09</td><td>01/12 09:01</td><td><span class="ph c-disp">No prazo</span></td></tr><tr><td>1028</td><td>Sertãozinho/SP → Serra/ES</td><td>28/11 08:19</td><td>29/11 15:32</td><td><span class="ph c-man">Atrasou 31 h</span></td></tr><tr><td>1030</td><td>Serra/ES → Paulínia/SP</td><td>27/11 06:07</td><td>30/11 06:47</td><td><span class="ph c-man">Atrasou 73 h</span></td></tr></tbody></table>
+          </div>
+          <div class="pn"><h5>Pontualidade · últimos 86 CT-e</h5><div class="big">60%</div><p class="pnote">no prazo, medido pela chegada real na cerca do cliente, não pelo que foi informado.</p>
+            <div class="sb" style="grid-template-columns:112px minmax(0,1fr) 46px"><span>Cerca do cliente</span><span class="t"><span class="c-aco" style="width:79.1%"></span></span><span class="n">79%</span></div>
+            <div class="sb" style="grid-template-columns:112px minmax(0,1fr) 46px"><span>Cidade destino</span><span class="t"><span class="c-acl" style="width:11%"></span></span><span class="n">11%</span></div>
+            <div class="sb" style="grid-template-columns:112px minmax(0,1fr) 46px"><span>Histórico</span><span class="t"><span class="c-cin" style="width:10%"></span></span><span class="n">10%</span></div>
+          </div>
+          <div class="pn"><h5>Por cliente</h5>
+            <div class="sb"><span>Cliente A</span><span class="t"><span class="c-disp" style="width:74%"></span></span><span class="n">74%</span></div>
+            <div class="sb"><span>Cliente C</span><span class="t"><span class="c-conf" style="width:69%"></span></span><span class="n">69%</span></div>
+            <div class="sb"><span>Cliente B</span><span class="t"><span class="c-man" style="width:19%"></span></span><span class="n">19%</span></div>
+            <p class="pnote">Cliente B: 13 de 16 entregas fora da janela. O número que abre a conversa certa.</p>
+          </div>
+        </div>
+      </div></article>
+      <article class="slide" aria-label="Tela 4 de 8: Jornada do motorista"><div class="win">
+        <div class="wbar"><i></i><i></i><i></i><span>Jornada do motorista</span><em>últimos 30 dias</em></div>
+        <div class="wbody">
+          <div class="kp full"><div class="k-aco"><b>71</b><small>Motoristas hoje</small></div><div class="k-disp"><b>17</b><small>Em direção agora</small></div><div class="k-conf"><b>16</b><small>Com alerta hoje</small></div><div class="k-man"><b>1</b><small>Jornada &gt; 12 h</small></div></div>
+          <div class="pn"><h5>Alertas de hoje</h5>
+            <div class="sb" style="grid-template-columns:128px minmax(0,1fr) 46px"><span>Interjornada &lt; 11 h</span><span class="t"><span class="c-conf" style="width:100%"></span></span><span class="n">10</span></div>
+            <div class="sb" style="grid-template-columns:128px minmax(0,1fr) 46px"><span>Refeição &lt; 1 h</span><span class="t"><span class="c-conf" style="width:80%"></span></span><span class="n">8</span></div>
+            <div class="sb" style="grid-template-columns:128px minmax(0,1fr) 46px"><span>Direção contínua &gt; 5h30</span><span class="t"><span class="c-man" style="width:30%"></span></span><span class="n">3</span></div>
+            <div class="sb" style="grid-template-columns:128px minmax(0,1fr) 46px"><span>Jornada &gt; 10 h</span><span class="t"><span class="c-man" style="width:10%"></span></span><span class="n">1</span></div>
+            <div class="sb" style="grid-template-columns:128px minmax(0,1fr) 46px"><span>Jornada &gt; 12 h</span><span class="t"><span class="c-man" style="width:10%"></span></span><span class="n">1</span></div>
+            <p class="pnote">Lido do rastreador: entrada, pausas e direção contínua de cada motorista.</p>
+          </div>
+          <div class="pn"><h5>Horas extras no mês por escala</h5>
+            <div class="sb" style="grid-template-columns:104px minmax(0,1fr) 46px"><span>44 h semanais</span><span class="t"><span class="c-aco" style="width:75.6%"></span></span><span class="n">192 h</span></div>
+            <div class="sb" style="grid-template-columns:104px minmax(0,1fr) 46px"><span>42 h semanais</span><span class="t"><span class="c-aco" style="width:95.3%"></span></span><span class="n">242 h</span></div>
+            <div class="sb" style="grid-template-columns:104px minmax(0,1fr) 46px"><span>40 h semanais</span><span class="t"><span class="c-acl" style="width:100%"></span></span><span class="n">253 h</span></div>
+            <p class="pnote">Mesma jornada real simulada em três formatos de escala, para decidir com o custo na mesa. HE 100%: 162 h em todos.</p>
+          </div>
+        </div>
+      </div></article>
+      <article class="slide" aria-label="Tela 5 de 8: Custos da frota"><div class="win">
+        <div class="wbar"><i></i><i></i><i></i><span>Custos da frota</span><em>abastecimento e pedágio</em></div>
+        <div class="wbody">
+          <div class="kp full"><div class="k-aco"><b>R$ 6,53</b><small>Diesel pago (nov)</small></div><div><b>R$ 6,94</b><small>Bomba no mercado</small></div><div class="k-disp"><b>R$ 70 mil</b><small>Economia no mês</small></div><div class="k-disp"><b>R$ 840 mil</b><small>Ritmo anual</small></div></div>
+          <div class="pn"><h5>Preço do diesel · 2026 (R$/L)</h5>
+            <svg viewBox="0 0 300 142" style="width:100%;height:auto;display:block" role="img" aria-label="Preço pago abaixo do preço de bomba em todos os meses de 2026">
+              <path d="M10 120H292M10 68H292M10 16H292" stroke="#eceae4"/>
+              <polyline points="20,95 46,94 72,31 98,16 124,37 150,37 176,60 202,56 228,39 254,33 280,40" fill="none" stroke="#b9b9b3" stroke-width="3"/>
+              <polyline points="20,105 46,109 72,63 98,48 124,58 150,59 176,72 202,70 228,66 254,58 280,61" fill="none" stroke="#2f4a5e" stroke-width="3"/>
+              <g font-size="11" fill="#6a6964" font-family="Barlow,sans-serif"><text x="20" y="136" text-anchor="middle">jan</text><text x="46" y="136" text-anchor="middle">fev</text><text x="72" y="136" text-anchor="middle">mar</text><text x="98" y="136" text-anchor="middle">abr</text><text x="124" y="136" text-anchor="middle">mai</text><text x="150" y="136" text-anchor="middle">jun</text><text x="176" y="136" text-anchor="middle">jul</text><text x="202" y="136" text-anchor="middle">ago</text><text x="228" y="136" text-anchor="middle">set</text><text x="254" y="136" text-anchor="middle">out</text><text x="280" y="136" text-anchor="middle">nov</text><text x="292" y="12" text-anchor="end">bomba</text><text x="292" y="77" text-anchor="end" fill="#2f4a5e">pago</text></g>
+            </svg>
+          </div>
+          <div class="pn"><h5>Pedágio · jan a nov</h5><div class="big">R$ 1,30 mi</div><p class="pnote">líquido em 32.769 passagens, cruzado com o MDF-e de cada viagem.</p>
+            <h5 style="margin-top:12px">Achados da conferência</h5>
+            <ul class="al"><li><i class="c-man"></i><div>Vale-pedágio que deveria ter vindo do embarcador<small>R$ 475,8 mil em 6.974 passagens</small></div></li><li><i class="c-conf"></i><div>Passagens sem CT-e no dia<small>R$ 358,8 mil</small></div></li><li><i class="c-conf"></i><div>Cobrança com eixo a mais<small>306 passagens</small></div></li></ul>
+          </div>
+        </div>
+      </div></article>
+      <article class="slide" aria-label="Tela 6 de 8: Manutenção e alertas"><div class="win">
+        <div class="wbar"><i></i><i></i><i></i><span>Manutenção e alertas</span><em>agora</em></div>
+        <div class="wbody">
+          <div class="kp full"><div class="k-aco"><b>397</b><small>Equipamentos</small></div><div class="k-man"><b>154</b><small>Preventivas vencidas</small></div><div class="k-conf"><b>53</b><small>OS abertas</small></div><div class="k-conf"><b>43</b><small>MDF-e em aberto</small></div></div>
+          <div class="pn"><h5>Plano de manutenção · 1.995 itens</h5>
+            <div class="sb" style="grid-template-columns:minmax(0,1fr)"><span class="t" style="height:22px"><span class="c-man" style="width:7.7%"></span><span class="c-conf" style="width:21.7%"></span><span class="c-disp" style="width:70.6%"></span></span></div>
+            <div class="lg"><span><i class="c-man"></i>Vencido 154</span><span><i class="c-conf"></i>Atenção 433</span><span><i class="c-disp"></i>Em dia 1.408</span></div>
+            <h5 style="margin-top:14px">Preventivas vencidas por base</h5>
+            <div class="sb"><span>Matriz</span><span class="t"><span class="c-man" style="width:89%"></span></span><span class="n">137</span></div>
+            <div class="sb"><span>Filial</span><span class="t"><span class="c-man" style="width:11%"></span></span><span class="n">17</span></div>
+          </div>
+          <div class="pn"><h5>Alertas</h5>
+            <ul class="al">
+              <li><i class="c-man"></i><div>MDF-e aberto com viagem já concluída<small>frota 1028 · há 197 h, 12 casos urgentes</small></div></li>
+              <li><i class="c-man"></i><div>Cavalo na garagem com MDF-e aberto<small>frota 1002 · há 151 h</small></div></li>
+              <li><i class="c-conf"></i><div>Na oficina sem OS aberta<small>frotas 1077, 2008 e 1063</small></div></li>
+              <li><i class="c-conf"></i><div>Jornada acima de 12 h<small>1 motorista hoje</small></div></li>
+            </ul>
+          </div>
+        </div>
+      </div></article>
+      <article class="slide" aria-label="Tela 7 de 8: Índices contábeis"><div class="win">
+        <div class="wbar"><i></i><i></i><i></i><span>Índices contábeis</span><em>novembro</em></div>
+        <div class="wbody">
+          <div class="kp full"><div class="k-aco"><b>1,42</b><small>Liquidez corrente</small></div><div class="k-aco"><b>0,58</b><small>Endividamento geral</small></div><div class="k-disp"><b>12,4%</b><small>Margem operacional</small></div><div class="k-disp"><b>18,1%</b><small>EBITDA / receita</small></div></div>
+          <div class="pn"><h5>DRE · orçado × realizado (R$ mil)</h5>
+            <div class="sb" style="grid-template-columns:96px minmax(0,1fr) 44px"><span>Receita</span><span class="t" style="height:8px"><span class="c-cin" style="width:96%"></span></span><span class="n">4.800</span></div>
+            <div class="sb" style="grid-template-columns:96px minmax(0,1fr) 44px;margin-top:-3px"><span></span><span class="t" style="height:8px"><span class="c-aco" style="width:99.8%"></span></span><span class="n">4.990</span></div>
+            <div class="sb" style="grid-template-columns:96px minmax(0,1fr) 44px"><span>Custos oper.</span><span class="t" style="height:8px"><span class="c-cin" style="width:69.2%"></span></span><span class="n">3.460</span></div>
+            <div class="sb" style="grid-template-columns:96px minmax(0,1fr) 44px;margin-top:-3px"><span></span><span class="t" style="height:8px"><span class="c-aco" style="width:71.8%"></span></span><span class="n">3.590</span></div>
+            <div class="sb" style="grid-template-columns:96px minmax(0,1fr) 44px"><span>Resultado</span><span class="t" style="height:8px"><span class="c-cin" style="width:18.2%"></span></span><span class="n">910</span></div>
+            <div class="sb" style="grid-template-columns:96px minmax(0,1fr) 44px;margin-top:-3px"><span></span><span class="t" style="height:8px"><span class="c-aco" style="width:19.8%"></span></span><span class="n">990</span></div>
+            <div class="lg"><span><i class="c-cin"></i>Orçado</span><span><i class="c-aco"></i>Realizado</span></div>
+          </div>
+          <div class="pn"><h5>Natureza do gasto</h5>
+            <div class="sb"><span>Combustível</span><span class="t"><span class="c-aco" style="width:38%"></span></span><span class="n">38%</span></div>
+            <div class="sb"><span>Pessoal</span><span class="t"><span class="c-aco" style="width:27%"></span></span><span class="n">27%</span></div>
+            <div class="sb"><span>Manutenção</span><span class="t"><span class="c-aco" style="width:12%"></span></span><span class="n">12%</span></div>
+            <div class="sb"><span>Pedágio</span><span class="t"><span class="c-aco" style="width:9%"></span></span><span class="n">9%</span></div>
+            <p class="pnote">Lido do relatório do BI contábil e do balanço oficial. Valores desta tela são de exemplo.</p>
+          </div>
+        </div>
+      </div></article>
+      <article class="slide" aria-label="Tela 8 de 8: Comercial"><div class="win">
+        <div class="wbar"><i></i><i></i><i></i><span>Comercial</span><em>calculadora e CRM</em></div>
+        <div class="wbody">
+          <div class="pn"><h5>Calculadora de frete</h5>
+            <table class="tb"><tbody>
+              <tr><td>Equipamento</td><td><b>Furgão leve · 2 eixos</b></td></tr>
+              <tr><td>Rota</td><td><b>RJ → PR · 863 km</b></td></tr>
+              <tr><td>Prazo / recebimento</td><td><b>2 dias · 90 dias</b></td></tr>
+              <tr><td>Retorno</td><td><b>Vazio</b></td></tr>
+              <tr><td>Pedágio · seguro</td><td><b>R$ 193,20 · R$ 40,00</b></td></tr>
+              <tr><td>ICMS (12%) · base</td><td><b>R$ 7.839,95</b></td></tr>
+            </tbody></table>
+            <div class="calc"><div><small>Frete proposto</small><b>R$ 6.665,96</b></div><div><small>Piso ANTT</small><b>R$ 5.360,68</b></div><div class="up"><small>Acima do piso</small><b>+24,3%</b></div></div>
+            <p class="pnote">Diária extra R$ 1.458,51 · km excedente R$ 0,82. Cálculo real da calculadora em uso hoje.</p>
+          </div>
+          <div class="pn"><h5>CRM comercial</h5>
+            <div class="fun">
+              <div style="width:100%"><span>Prospecção</span><b>18</b></div>
+              <div style="width:78%"><span>Proposta enviada</span><b>9</b></div>
+              <div style="width:58%"><span>Negociação</span><b>5</b></div>
+              <div style="width:40%" class="win2"><span>Fechado</span><b>3</b></div>
+            </div>
+            <ul class="al" style="margin-top:8px"><li><i class="c-prog"></i><div>Proposta vence amanhã<small>Cliente F · 4 rotas ES → SP</small></div></li><li><i class="c-conf"></i><div>Retorno sem carga na rota RJ → PR<small>oferecer frete de retorno a 2 clientes</small></div></li></ul>
+            <p class="pnote">Cada proposta nasce da calculadora e já fica no funil. Funil de exemplo.</p>
+          </div>
+        </div>
+      </div></article>
+    </div>
+    <button class="arr prev" id="prev" type="button" aria-label="Tela anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="arr next" id="next" type="button" aria-label="Próxima tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="mods" id="mods" aria-live="polite">
+    <div class="mod star" data-s="0"><span class="tag">Operação</span><h3>Disponibilidade e viagens</h3><p>Onde está cada cavalo, se está disponível, em viagem, em operação ou programado, e em que fase está cada CT-e. Atualiza sozinho e manda o resumo do dia no WhatsApp.</p></div>
+    <div class="mod " data-s="1" hidden><span class="tag">Operação</span><h3>Mapa de calor da frota</h3><p>Todas as posições do rastreador dos últimos 30 dias num mapa: rotas frequentes, onde a frota para e onde roda vazia.</p></div>
+    <div class="mod " data-s="1" hidden><span class="tag">Automação</span><h3>Cercas automáticas</h3><p>Áreas de controle criadas no rastreador a partir do endereço do CT-e, sem montar à mão.</p></div>
+    <div class="mod " data-s="2" hidden><span class="tag">Operação</span><h3>Pontualidade pela cerca</h3><p>A entrega é confirmada quando o cavalo entra na cerca do cliente. Pontualidade por cliente e por rota, sem depender de ligação.</p></div>
+    <div class="mod " data-s="3" hidden><span class="tag">Pessoas</span><h3>Controle de jornada</h3><p>Entrada, pausa, refeição, interjornada e direção contínua de cada motorista, com alerta no dia e simulação de escala.</p></div>
+    <div class="mod " data-s="3" hidden><span class="tag">Pessoas</span><h3>Motorista 360°</h3><p>Escala, nota de condução da telemetria e gastos em viagem, sem CPF nem dado sensível.</p></div>
+    <div class="mod " data-s="4" hidden><span class="tag">Custos</span><h3>Pedágio e abastecimento</h3><p>Combustível e pedágio por placa, preço pago contra preço de bomba e conferência do vale-pedágio.</p></div>
+    <div class="mod " data-s="4" hidden><span class="tag">Financeiro</span><h3>Acerto de motoristas</h3><p>Faturamento por motorista cruzado com as despesas de viagem, destacando quem gasta acima da mediana.</p></div>
+    <div class="mod star" data-s="5" hidden><span class="tag">Gestão</span><h3>Alertas cruzados</h3><p>O sistema cruza frota, manutenção, documentos e viagens e avisa antes do problema: oficina sem OS, MDF-e aberto na garagem, preventiva vencida escalada.</p></div>
+    <div class="mod " data-s="5" hidden><span class="tag">Frota</span><h3>Equipamento 360°</h3><p>Por placa: saúde mecânica, OS aberta, preventiva, rentabilidade e km rodado vazio.</p></div>
+    <div class="mod " data-s="6" hidden><span class="tag">Diretoria</span><h3>Panorama executivo</h3><p>Evolução diária de diesel, pedágio e encerramentos, com a economia real frente ao mercado.</p></div>
+    <div class="mod " data-s="6" hidden><span class="tag">Diretoria</span><h3>Índices contábeis</h3><p>DRE orçado × realizado, natureza do gasto e indicadores do balanço no mesmo portal da operação.</p></div>
+    <div class="mod star" data-s="7" hidden><span class="tag">Comercial</span><h3>Calculadora de frete</h3><p>Equipamento, rota, prazo, recebimento e retorno: o frete sai com ICMS, pedágio, seguro e a comparação com o piso da ANTT. Nenhum frete é emitido abaixo do frete mínimo.</p></div>
+    <div class="mod " data-s="7" hidden><span class="tag">Comercial</span><h3>CRM</h3><p>Propostas, funil e follow-up num lugar só, ligados à calculadora e à disponibilidade da frota para oferecer frete de retorno.</p></div>
+  </div>
+  <p class="small" style="margin-top:12px">Acesso por login, senhas guardadas só como hash e nenhum CPF lido ou gravado.</p>
+</div></section>
+
+<section class="band alt" id="diagnostico"><div class="wrap">
+  <h2>Qual rotina da sua transportadora passaria pelo SIG Roadmap?</h2>
+  <p class="lead">Cinco perguntas rápidas e um espaço livre, cerca de dois minutos. O retrato aparece ao lado enquanto você responde, pronto para copiar e mandar para a nossa equipe.</p>
+  <div class="diag">
+    <form id="f" novalidate>
+      <fieldset><legend>1. Tamanho da frota (própria + agregados)</legend><div class="opts" data-q="frota" data-t="radio"></div></fieldset>
+      <fieldset><legend>2. Quais rotinas mais pesam hoje?</legend><div class="opts" data-q="rotinas" data-t="checkbox"></div></fieldset>
+      <fieldset><legend>3. Onde estão os dados delas?</legend><div class="opts" data-q="fontes" data-t="checkbox"></div></fieldset>
+      <fieldset><legend>4. O que acontece nessas rotinas?</legend><div class="opts" data-q="sinais" data-t="checkbox"></div></fieldset>
+      <fieldset><legend>5. Com que frequência?</legend><div class="opts" data-q="freq" data-t="radio"></div></fieldset>
+      <fieldset><legend>6. Quer contar com suas palavras? (opcional)</legend>
+        <label for="relato" class="small" style="display:block;margin-bottom:6px">O que mais incomoda, como a rotina funciona hoje, o que já tentaram.</label>
+        <textarea id="relato" rows="4" maxlength="1500" placeholder="Ex.: conferimos as faturas de escolta à mão toda semana e sempre aparece diferença no feriado."></textarea>
+      </fieldset>
+      <fieldset><legend>Seus dados para retorno</legend><div class="fields">
+        <label>Nome<input type="text" id="nome" autocomplete="name"></label>
+        <label>Transportadora<input type="text" id="empresa" autocomplete="organization"></label>
+        <label>Cidade / UF<input type="text" id="cidade" autocomplete="address-level2"></label>
+        <label>WhatsApp<input type="tel" id="fone" autocomplete="tel" inputmode="tel"></label>
+      </div></fieldset>
+      <button type="reset" class="btn o">Limpar respostas</button>
+    </form>
+    <aside class="report" aria-live="polite">
+      <h3>Retrato da operação</h3>
+      <div id="rep"><p>Marque as respostas ao lado para montar o retrato.</p></div>
+      <div class="meter"><i id="bar"></i></div>
+      <div class="acts">
+        <a class="btn y" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <a class="btn o" id="em" href="#">Enviar por e-mail</a>
+        <button class="btn o" id="cp" type="button">Copiar resumo</button>
+      </div>
+      <div id="msg"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="jornada"><div class="wrap">
+  <h2>Da primeira conversa à rotina rodando</h2>
+  <ol class="road-list">
+    <li><div class="mk">KM 0</div><div><h3>Conversa inicial, sem custo</h3><p>Você traz uma rotina que pesa. Entendemos o contexto; ainda não é o diagnóstico completo.</p></div></li>
+    <li><div class="mk">KM 1</div><div><h3>Diagnóstico da operação (opcional)</h3><p>Questionário completo por área e entrevistas com tráfego, frota e financeiro. Sai um mapa de sistemas, gargalos e riscos.</p></div></li>
+    <li><div class="mk">KM 2</div><div><h3>Escopo por escrito</h3><p>O que será feito, em qual rotina, com quais dados e como vamos medir o ganho.</p></div></li>
+    <li><div class="mk">KM 3</div><div><h3>Implementação delimitada</h3><p>Começa por uma rotina, uma filial ou uma rota, validada com quem usa todo dia.</p></div></li>
+    <li><div class="mk">KM 4</div><div><h3>Acompanhamento</h3><p>Ajustes, novas rotinas e indicadores conforme a operação cresce.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="band contact" id="contato"><div class="wrap">
+  <h2>Leve uma rotina para a primeira conversa</h2>
+  <p class="lead" style="color:#c9ced4">Não precisa preparar apresentação. Ajuda ter em mãos:</p>
+  <div class="grid">
+    <div class="card"><h3>A rotina</h3>O que é feito, por quem e quanto tempo leva por semana.</div>
+    <div class="card"><h3>Os sistemas</h3>Qual TMS, rastreador e planilhas entram nela.</div>
+    <div class="card"><h3>Um exemplo</h3>Um mês de referência, sem dados pessoais de motoristas ou clientes.</div>
+    <div class="card"><h3>Quem decide</h3>Quem aprova as exceções hoje: tráfego, frota ou financeiro.</div>
+  </div>
+  <div class="ctas" style="margin-top:22px"><a class="btn y" href="#diagnostico">Começar pelo diagnóstico</a></div>
+  <p id="ctxt" class="small" style="color:#c9ced4;margin-top:14px"></p>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b style="color:#fff">SIG Roadmap</b> · Sistema Integrado de Gestão para transportadoras</span>
+  <span>Casos e valores neste site são ilustrativos. Sem cookies de rastreamento. As respostas do diagnóstico só saem do seu navegador quando você envia.</span>
+</div></footer>
+
+<script>
+{
+/* Contato da FrotAI: preencha para ativar os botões de envio */
+const CONTATO={whatsapp:"",email:""}; // ex.: whatsapp:"5547999999999", email:"contato@frotai.com.br"
+
+const Q={
+ frota:[["ate20","Até 20 veículos"],["21a80","21 a 80"],["81a250","81 a 250"],["250","Mais de 250"]],
+ rotinas:[["cad","Cadastro de veículos e motoristas no TMS"],["cte","Emissão e conferência de CT-e e MDF-e"],["rast","Rastreamento, cercas e alertas"],["fat","Conferência de faturas de terceiros e agregados"],["doc","Documentos e vencimentos"],["man","Manutenção e pneus"],["comb","Combustível e consumo"],["ind","Indicadores e relatórios"],["oco","Ocorrências e canhotos"]],
+ fontes:[["tms","TMS / ERP"],["rst","Rastreador / telemetria"],["pla","Planilhas"],["wpp","WhatsApp / e-mail"],["pdf","PDFs / portais de clientes"],["pap","Papel"]],
+ sinais:[["tarde","Erros descobertos tarde"],["manual","Conferência manual"],["silo","Sistemas que não se falam"],["pessoa","Depende de uma só pessoa"],["redig","Mesma informação digitada várias vezes"],["venc","Multas ou documentos vencidos"],["custo","Não sabemos o custo por km"]],
+ freq:[["dia","Diária"],["sem","Semanal"],["mes","Mensal"],["var","Sem data fixa"]]
+};
+const L={};for(const k in Q)for(const [v,t] of Q[k])L[k+v]=t;
+const FRENTE={cad:"auto",cte:"auto",rast:"auto",fat:"auto",doc:"central",man:"central",comb:"dash",ind:"dash",oco:"central"};
+const SIN={tarde:"auto",manual:"auto",silo:"central",pessoa:"diag",redig:"central",venc:"central",custo:"dash"};
+const NOME={central:"Central de informações",auto:"Automação de rotinas",dash:"Dashboards e indicadores",diag:"Diagnóstico da operação"};
+const ESC={tms:"Quais módulos do TMS estão em uso e se ele exporta dados ou tem API",rst:"Qual rastreador é usado e se ele permite integração",pla:"Quantas planilhas existem e quem mantém cada uma",wpp:"Como o que chega por mensagem é registrado depois",pdf:"De quais clientes vêm os PDFs e portais, e em que formato",pap:"Volume de canhotos e documentos em papel por mês"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lista=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1];
+
+for(const box of document.querySelectorAll(".opts")){const q=box.dataset.q,t=box.dataset.t;
+ box.innerHTML=Q[q].map(([v,txt])=>`<label><input type="${t}" name="${q}" value="${v}"><span>${txt}</span></label>`).join("");}
+
+const f=document.getElementById("f"),rep=document.getElementById("rep"),bar=document.getElementById("bar"),msg=document.getElementById("msg");
+const wa=document.getElementById("wa"),em=document.getElementById("em"),cp=document.getElementById("cp");
+let resumo="";
+const val=id=>document.getElementById(id).value.trim();
+function ler(){const d={};for(const k in Q)d[k]=[...f.querySelectorAll(`input[name=${k}]:checked`)].map(i=>i.value);return d}
+function salvar(d){try{sessionStorage.setItem("sigroadmap-diag",JSON.stringify({d,c:["nome","empresa","cidade","fone","relato"].map(val)}))}catch(e){}}
+function render(){
+ const d=ler();salvar(d);
+ const tot=d.rotinas.length+d.fontes.length+d.sinais.length+d.frota.length+d.freq.length;
+ const rel=val("relato");
+ if(!tot&&!rel){rep.innerHTML="<p>Marque as respostas ao lado para montar o retrato.</p>";bar.style.width="0";resumo="";links();return}
+ const sc={central:0,auto:0,dash:0,diag:0};
+ d.rotinas.forEach(r=>sc[FRENTE[r]]+=2);d.sinais.forEach(s=>sc[SIN[s]]+=1.5);
+ if(d.fontes.includes("pla")||d.fontes.includes("wpp"))sc.central+=1;
+ const grande=d.frota[0]==="81a250"||d.frota[0]==="250";
+ if(grande&&d.rotinas.length>=3)sc.diag+=4;if(d.rotinas.length>=5)sc.diag+=3;
+ const ord=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]).filter(k=>sc[k]>0);
+ const lc=s=>/^[A-ZÀ-Ý][a-zà-ý]+(\s|$)/.test(s)?s[0].toLowerCase()+s.slice(1):s;
+ const rot=d.rotinas.map(r=>lc(L["rotinas"+r])),fon=d.fontes.map(x=>lc(L["fontes"+x])),sin=d.sinais.map(x=>lc(L["sinais"+x]));
+ const fq=d.freq[0]?{dia:"todo dia",sem:"toda semana",mes:"todo mês",var:"sem data fixa"}[d.freq[0]]:"";
+ let gargalo=rot.length?`${rot[0][0].toUpperCase()+rot[0].slice(1)}${fq?", "+fq:""}${fon.length?", a partir de "+lista(fon):""}${sin.length?", com "+lista(sin):""}.`:"Ainda falta marcar a rotina que mais pesa.";
+ let p=d.rotinas.length*8+d.sinais.length*9+({dia:20,sem:14,mes:8,var:6}[d.freq[0]]||0)+({ate20:4,"21a80":8,"81a250":12,"250":16}[d.frota[0]]||0);p=Math.min(100,p);
+ const nivel=p>=70?"Alta":p>=40?"Média":"Inicial";
+ const pontos=d.fontes.map(x=>ESC[x]);if(d.sinais.includes("pessoa"))pontos.push("Quem é a pessoa-chave e o que acontece quando ela falta");if(!pontos.length)pontos.push("Onde ficam os dados dessa rotina hoje");
+ rep.innerHTML=`<div class="lbl">Possível gargalo</div><p>${esc(gargalo)}</p>
+  <div class="lbl">Frente mais próxima</div><p><b>${ord.length?NOME[ord[0]]:"—"}</b>${ord[1]?" · depois "+NOME[ord[1]]:""}</p>
+  <div class="lbl">Pontos a esclarecer na conversa</div><ul>${pontos.slice(0,4).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  ${rel?`<div class="lbl">Seu relato</div><p>${esc(rel.length>280?rel.slice(0,280)+"…":rel)}</p>`:""}
+  <div class="lbl">Prioridade: ${nivel} (${p}/100)</div>`;
+ bar.style.width=p+"%";
+ const c=["nome","empresa","cidade","fone","relato"].map(val);
+ resumo=["Diagnóstico rápido SIG Roadmap",c[1]&&"Transportadora: "+c[1],c[0]&&"Contato: "+c[0],c[2]&&"Cidade/UF: "+c[2],c[3]&&"WhatsApp: "+c[3],
+  d.frota[0]&&"Frota: "+L["frota"+d.frota[0]],rot.length&&"Rotinas: "+lista(rot),fon.length&&"Dados em: "+lista(fon),sin.length&&"Sinais: "+lista(sin),fq&&"Frequência: "+fq,
+  "Gargalo provável: "+gargalo,ord.length&&"Frente indicada: "+NOME[ord[0]],"Prioridade: "+nivel+" ("+p+"/100)",rel&&"Relato: "+rel].filter(Boolean).join("\n");
+ links();
+}
+function links(){
+ const temWa=!!CONTATO.whatsapp,temEm=!!CONTATO.email,ok=!!resumo;
+ wa.href=temWa&&ok?"https://wa.me/"+CONTATO.whatsapp+"?text="+encodeURIComponent(resumo):"#";
+ em.href=temEm&&ok?"mailto:"+CONTATO.email+"?subject="+encodeURIComponent("Diagnóstico SIG Roadmap")+"&body="+encodeURIComponent(resumo):"#";
+ wa.toggleAttribute("aria-disabled",!(temWa&&ok));em.toggleAttribute("aria-disabled",!(temEm&&ok));
+ wa.style.opacity=temWa&&ok?1:.45;em.style.opacity=temEm&&ok?1:.45;
+ wa.hidden=!temWa;em.hidden=!temEm;
+}
+function aviso(e,el,tem){if(!resumo){e.preventDefault();msg.textContent="Responda ao menos uma pergunta primeiro.";return}
+ if(!tem){e.preventDefault();msg.textContent="Canal de envio em configuração. Use “Copiar resumo” e mande para a nossa equipe.";return}
+ msg.textContent="Abrimos o "+el+" com o resumo pronto. Confira e envie por lá."}
+wa.addEventListener("click",e=>aviso(e,"WhatsApp",!!CONTATO.whatsapp));
+em.addEventListener("click",e=>aviso(e,"seu e-mail",!!CONTATO.email));
+cp.addEventListener("click",async()=>{if(!resumo){msg.textContent="Responda ao menos uma pergunta primeiro.";return}
+ try{await navigator.clipboard.writeText(resumo);msg.textContent="Resumo copiado."}catch(e){msg.textContent="Não foi possível copiar automaticamente. Selecione o retrato e copie."}});
+f.addEventListener("change",render);f.addEventListener("input",render);
+f.addEventListener("reset",()=>setTimeout(()=>{try{sessionStorage.removeItem("sigroadmap-diag")}catch(e){}msg.textContent="";render()},0));
+f.addEventListener("submit",e=>e.preventDefault());
+try{const s=JSON.parse(sessionStorage.getItem("sigroadmap-diag")||"null");if(s){for(const k in s.d)for(const v of s.d[k]){const i=f.querySelector(`input[name=${k}][value="${v}"]`);if(i)i.checked=true}
+ ["nome","empresa","cidade","fone","relato"].forEach((id,i)=>document.getElementById(id).value=s.c[i]||"")}}catch(e){}
+const ct=[CONTATO.whatsapp&&"WhatsApp: +"+CONTATO.whatsapp,CONTATO.email&&"E-mail: "+CONTATO.email].filter(Boolean);
+document.getElementById("ctxt").textContent=ct.length?ct.join(" · "):"E-mail e WhatsApp comerciais em preparação.";
+render();
+/* ---------- carrossel do portal ---------- */
+const car=document.getElementById("car"),prev=document.getElementById("prev"),next=document.getElementById("next"),cards=[...document.querySelectorAll("#mods .mod")];
+const slides=[...car.querySelectorAll(".slide")],tabs=[...document.querySelectorAll("#ctabs button")];
+let atual=0;
+const ir=i=>{i=Math.max(0,Math.min(slides.length-1,i));car.scrollTo({left:slides[i].offsetLeft-car.offsetLeft,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});marcar(i)};
+const marcar=i=>{atual=i;cards.forEach(c=>{c.hidden=+c.dataset.s!==i});prev.disabled=i===0;next.disabled=i===slides.length-1;tabs.forEach((t,k)=>t.setAttribute("aria-current",k===i?"true":"false"))};
+prev.addEventListener("click",()=>ir(atual-1));next.addEventListener("click",()=>ir(atual+1));
+tabs.forEach((t,k)=>t.addEventListener("click",()=>ir(k)));
+car.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();ir(atual+1)}if(e.key==="ArrowLeft"){e.preventDefault();ir(atual-1)}});
+let rolar=null;car.addEventListener("scroll",()=>{clearTimeout(rolar);rolar=setTimeout(()=>{const i=Math.round(car.scrollLeft/car.clientWidth);if(i!==atual)marcar(i)},80)});
+marcar(0);
+
+/* ---------- abertura: caminhão seguindo até o fim da estrada ---------- */
+const NS="http://www.w3.org/2000/svg",VY=190,K=210;
+const yz=z=>VY+K/z,wz=z=>290/z;            /* altura na tela e meia-largura da estrada para a distância z */
+const faixas=document.getElementById("faixas");
+for(let z=1.05;z<60;z*=1.32){const z2=z*1.12,y1=yz(z),y2=yz(z2),a=Math.max(.6,4/z),b=Math.max(.4,4/z2);
+ const p=document.createElementNS(NS,"path");p.setAttribute("d",`M${300-a} ${y1}L${300+a} ${y1}L${300+b} ${y2}L${300-b} ${y2}Z`);faixas.appendChild(p)}
+const truck=document.getElementById("truck"),placas=[1,2,3,4].map(n=>document.getElementById("sg"+n));
+const surge=[.07,.22,.38,.62],P=11000,ZMAX=48;
+function quadro(u){
+ const fim=u>.93?1-(u-.93)/.07:1;                         /* tudo some no fim do ciclo */
+ const d=Math.min(u/.8,1),yb=VY+.5+(K-.5)*Math.pow(1-d,1.5),z=K/(yb-VY);   /* desce a tela de forma suave até o ponto de fuga */
+ const s=1.22/z,y=yz(z),x=300+wz(z)*.48;
+ truck.setAttribute("transform",`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s.toFixed(4)})`);
+ truck.style.opacity=(z<60?1:Math.max(0,1-(z-60)/200))*fim;
+ placas.forEach((g,k)=>{const a=Math.max(0,Math.min(1,(u-surge[k])/.06))*fim;g.style.opacity=a;g.setAttribute("transform",`translate(0 ${((1-a)*8).toFixed(1)})`)});
+}
+let t0=null;
+function loop(t){if(t0===null)t0=t;quadro(((t-t0)%P)/P);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
