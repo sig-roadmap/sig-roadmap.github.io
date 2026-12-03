@@ -592,8 +592,7 @@ function render(){
  const c=["nome","empresa","cidade","fone","relato"].map(val);
  resumo=["Olá! Vim pelo site do SIG Roadmap.","Diagnóstico rápido SIG Roadmap",
   d.frota[0]&&"Frota: "+L["frota"+d.frota[0]],rot.length&&"Rotinas: "+lista(rot),fon.length&&"Dados em: "+lista(fon),sin.length&&"Sinais: "+lista(sin),fq&&"Frequência: "+fq,
-  "Gargalo provável: "+gargalo,ord.length&&"Frente indicada: "+NOME[ord[0]],rel&&"Relato: "+rel,(c[0]||c[1]||c[2]||c[3])&&"
-Meus dados:",c[0]&&"Nome: "+c[0],c[1]&&"Transportadora: "+c[1],c[2]&&"Cidade/UF: "+c[2],c[3]&&"WhatsApp: "+c[3]].filter(Boolean).join("\n");
+  "Gargalo provável: "+gargalo,ord.length&&"Frente indicada: "+NOME[ord[0]],rel&&"Relato: "+rel,(c[0]||c[1]||c[2]||c[3])&&"Meus dados:",c[0]&&"Nome: "+c[0],c[1]&&"Transportadora: "+c[1],c[2]&&"Cidade/UF: "+c[2],c[3]&&"WhatsApp: "+c[3]].filter(Boolean).join("\n");
  links();
 }
 function links(){
