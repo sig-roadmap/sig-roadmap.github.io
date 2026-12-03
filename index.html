@@ -148,7 +148,7 @@ input[type=text],input[type=email],input[type=tel]{font:16px Barlow;padding:10px
 .kb>div{background:#f4f3f0;border-radius:8px;overflow:hidden}.kb h6{margin:0;padding:6px 8px;font:600 13px Barlow,sans-serif;color:#fff}
 .kb h6.c-conf{color:#1d1d1b}.kb p{margin:0;padding:6px;display:flex;flex-wrap:wrap;gap:5px}
 .pl{display:inline-block;background:#fff;border:1px solid #d9d7d0;border-radius:5px;padding:2px 7px;font-size:13px;font-weight:600}
-.tb{width:100%;border-collapse:collapse;font-size:13px;background:#fff}.tb th,.tb td{text-align:left;padding:7px 6px;border-bottom:1px solid #eceae4;background:#fff;color:#1d1d1b}.tb th{color:#6a6964;font-weight:600}
+.tb{width:100%;border-collapse:collapse;font-size:13px;background:#fff}.tb th,.tb td{text-align:left;padding:5px 6px;border-bottom:1px solid #eceae4;background:#fff;color:#1d1d1b}.tb th{color:#6a6964;font-weight:600}
 .ph{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
 .mapa{width:100%;height:auto;display:block;background:#eef1f3;border-radius:8px}
 .big{font:700 34px "Barlow Condensed",sans-serif;line-height:1}.dn{color:var(--s-disp);font-weight:700}
@@ -324,7 +324,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
         <div class="wbar"><i></i><i></i><i></i><span>Viagens e pontualidade</span><em>CT-e da semana</em></div>
         <div class="wbody">
           <div class="pn full" style="overflow-x:auto"><h5>Entregas da semana</h5>
-            <table class="tb"><thead><tr><th>Frota</th><th>Rota</th><th>Previsão</th><th>Chegada</th><th>Resultado</th></tr></thead><tbody><tr><td>2015</td><td>Hortolândia/SP → São Caetano do Sul/SP</td><td>01/12 11:24</td><td>01/12 10:33</td><td><span class="ph c-disp">No prazo</span></td></tr><tr><td>1058</td><td>Serra/ES → Sumaré/SP</td><td>01/12 00:14</td><td>30/11 06:37</td><td><span class="ph c-disp">No prazo</span></td></tr><tr><td>2023</td><td>Jacareí/SP → Hortolândia/SP</td><td>01/12 06:09</td><td>01/12 09:01</td><td><span class="ph c-disp">No prazo</span></td></tr><tr><td>1028</td><td>Sertãozinho/SP → Serra/ES</td><td>28/11 08:19</td><td>29/11 15:32</td><td><span class="ph c-man">Atrasou 31 h</span></td></tr><tr><td>1030</td><td>Serra/ES → Paulínia/SP</td><td>27/11 06:07</td><td>30/11 06:47</td><td><span class="ph c-man">Atrasou 73 h</span></td></tr></tbody></table>
+            <table class="tb"><thead><tr><th>Frota</th><th>Rota</th><th>Previsão</th><th>Chegada</th><th>Resultado</th></tr></thead><tbody><tr><td>2015</td><td>Hortolândia/SP → São Caetano do Sul/SP</td><td>01/12 11:24</td><td>01/12 10:33</td><td><span class="ph c-disp">No prazo</span></td></tr><tr><td>1028</td><td>Sertãozinho/SP → Serra/ES</td><td>28/11 08:19</td><td>29/11 15:32</td><td><span class="ph c-man">Atrasou 31 h</span></td></tr><tr><td>1030</td><td>Serra/ES → Paulínia/SP</td><td>27/11 06:07</td><td>30/11 06:47</td><td><span class="ph c-man">Atrasou 73 h</span></td></tr></tbody></table>
           </div>
           <div class="pn"><h5>Pontualidade · últimos 86 CT-e</h5><div class="big">60%</div><p class="pnote">no prazo, medido pela chegada real na cerca do cliente, não pelo que foi informado.</p>
             <div class="sb" style="grid-template-columns:112px minmax(0,1fr) 46px"><span>Cerca do cliente</span><span class="t"><span class="c-aco" style="width:79.1%"></span></span><span class="n">79%</span></div>
@@ -472,7 +472,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band alt" id="diagnostico"><div class="wrap">
   <h2>Qual rotina da sua transportadora passaria pelo SIG Roadmap?</h2>
-  <p class="lead">Cinco perguntas rápidas e um espaço livre, cerca de dois minutos. O retrato aparece ao lado enquanto você responde, pronto para copiar e mandar para a nossa equipe.</p>
+  <p class="lead">Cinco perguntas rápidas e um espaço livre, cerca de dois minutos. O retrato da sua operação vai se montando enquanto você responde, pronto para copiar e mandar para a nossa equipe.</p>
   <div class="diag">
     <form id="f" novalidate>
       <fieldset><legend>1. Tamanho da frota (própria + agregados)</legend><div class="opts" data-q="frota" data-t="radio"></div></fieldset>
@@ -494,7 +494,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     </form>
     <aside class="report" aria-live="polite">
       <h3>Retrato da operação</h3>
-      <div id="rep"><p>Marque as respostas ao lado para montar o retrato.</p></div>
+      <div id="rep"><p>Marque as respostas para montar o retrato.</p></div>
       <div class="meter"><i id="bar"></i></div>
       <div class="acts">
         <a class="btn y" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
@@ -568,7 +568,7 @@ function render(){
  const d=ler();salvar(d);
  const tot=d.rotinas.length+d.fontes.length+d.sinais.length+d.frota.length+d.freq.length;
  const rel=val("relato");
- if(!tot&&!rel){rep.innerHTML="<p>Marque as respostas ao lado para montar o retrato.</p>";bar.style.width="0";resumo="";links();return}
+ if(!tot&&!rel){rep.innerHTML="<p>Marque as respostas para montar o retrato.</p>";bar.style.width="0";resumo="";links();return}
  const sc={central:0,auto:0,dash:0,diag:0};
  d.rotinas.forEach(r=>sc[FRENTE[r]]+=2);d.sinais.forEach(s=>sc[SIN[s]]+=1.5);
  if(d.fontes.includes("pla")||d.fontes.includes("wpp"))sc.central+=1;
