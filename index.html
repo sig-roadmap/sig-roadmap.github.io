@@ -184,6 +184,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <nav><div class="wrap">
@@ -489,7 +490,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
         <label>Nome<input type="text" id="nome" autocomplete="name"></label>
         <label>Transportadora<input type="text" id="empresa" autocomplete="organization"></label>
         <label>Cidade / UF<input type="text" id="cidade" autocomplete="address-level2"></label>
-        <label>WhatsApp<input type="tel" id="fone" autocomplete="tel" inputmode="tel"></label>
+        <label>WhatsApp<input type="tel" id="fone" autocomplete="tel" inputmode="tel" placeholder="(DDD) 99999-9999" maxlength="16"></label>
+        <label>E-mail<input type="email" id="mail" autocomplete="email" placeholder="voce@empresa.com.br"></label>
+        <p class="small" style="grid-column:1/-1;margin:0">Informe pelo menos um: <b>WhatsApp ou e-mail</b>, para podermos responder.</p>
       </div></fieldset>
       <button type="reset" class="btn o">Limpar respostas</button>
     </form>
@@ -497,9 +500,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <h3>Retrato da operação</h3>
       <div id="rep"><p>Marque as respostas para montar o retrato.</p></div>
       <div class="meter" hidden><i id="bar"></i></div>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGel9oLqhXAuRfyf" data-callback="onTs" data-expired-callback="onTsX" data-error-callback="onTsX" data-size="flexible" data-language="pt-br" style="margin:12px 0"></div>
       <div class="acts">
         <a class="btn y" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
         <a class="btn o" id="em" href="#">Enviar por e-mail</a>
+        <button class="btn y" id="go" type="button">Enviar agora</button>
         <button class="btn o" id="cp" type="button">Copiar resumo</button>
       </div>
       <div id="msg"></div>
@@ -564,7 +569,7 @@ const wa=document.getElementById("wa"),em=document.getElementById("em"),cp=docum
 let resumo="";
 const val=id=>document.getElementById(id).value.trim();
 function ler(){const d={};for(const k in Q)d[k]=[...f.querySelectorAll(`input[name=${k}]:checked`)].map(i=>i.value);return d}
-function salvar(d){try{sessionStorage.setItem("sigroadmap-diag",JSON.stringify({d,c:["nome","empresa","cidade","fone","relato"].map(val)}))}catch(e){}}
+function salvar(d){try{sessionStorage.setItem("sigroadmap-diag",JSON.stringify({d,c:["nome","empresa","cidade","fone","relato","mail"].map(val)}))}catch(e){}}
 function render(){
  const d=ler();salvar(d);
  const tot=d.rotinas.length+d.fontes.length+d.sinais.length+d.frota.length+d.freq.length;
@@ -589,10 +594,10 @@ function render(){
   ${rel?`<div class="lbl">Seu relato</div><p>${esc(rel.length>280?rel.slice(0,280)+"…":rel)}</p>`:""}
   `;
  bar.style.width=p+"%";
- const c=["nome","empresa","cidade","fone","relato"].map(val);
+ const c=["nome","empresa","cidade","fone","relato","mail"].map(val);
  resumo=["Olá! Vim pelo site do SIG Roadmap.","Diagnóstico rápido SIG Roadmap",
   d.frota[0]&&"Frota: "+L["frota"+d.frota[0]],rot.length&&"Rotinas: "+lista(rot),fon.length&&"Dados em: "+lista(fon),sin.length&&"Sinais: "+lista(sin),fq&&"Frequência: "+fq,
-  "Gargalo provável: "+gargalo,ord.length&&"Frente indicada: "+NOME[ord[0]],rel&&"Relato: "+rel,(c[0]||c[1]||c[2]||c[3])&&"Meus dados:",c[0]&&"Nome: "+c[0],c[1]&&"Transportadora: "+c[1],c[2]&&"Cidade/UF: "+c[2],c[3]&&"WhatsApp: "+c[3]].filter(Boolean).join("\n");
+  "Gargalo provável: "+gargalo,ord.length&&"Frente indicada: "+NOME[ord[0]],rel&&"Relato: "+rel,(c[0]||c[1]||c[2]||c[3]||c[5])&&"Meus dados:",c[0]&&"Nome: "+c[0],c[1]&&"Transportadora: "+c[1],c[2]&&"Cidade/UF: "+c[2],c[3]&&"WhatsApp: "+c[3],c[5]&&"E-mail: "+c[5]].filter(Boolean).join("\n");
  links();
 }
 function links(){
@@ -614,11 +619,32 @@ f.addEventListener("change",render);f.addEventListener("input",render);
 f.addEventListener("reset",()=>setTimeout(()=>{try{sessionStorage.removeItem("sigroadmap-diag")}catch(e){}msg.textContent="";render()},0));
 f.addEventListener("submit",e=>e.preventDefault());
 try{const s=JSON.parse(sessionStorage.getItem("sigroadmap-diag")||"null");if(s){for(const k in s.d)for(const v of s.d[k]){const i=f.querySelector(`input[name=${k}][value="${v}"]`);if(i)i.checked=true}
- ["nome","empresa","cidade","fone","relato"].forEach((id,i)=>document.getElementById(id).value=s.c[i]||"")}}catch(e){}
+ ["nome","empresa","cidade","fone","relato","mail"].forEach((id,i)=>document.getElementById(id).value=s.c[i]||"")}}catch(e){}
 const ct=[CONTATO.whatsapp&&"WhatsApp: +"+CONTATO.whatsapp,CONTATO.email&&"E-mail: "+CONTATO.email].filter(Boolean);
 document.getElementById("ctxt").textContent=ct.length?ct.join(" · "):"E-mail e WhatsApp comerciais em preparação.";
 render();
-{const d=document.getElementById("fc");document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",e=>{if(e.key==="Escape")d.open=false});d.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>{d.open=false},150)))}/* ---------- carrossel do portal ---------- */
+{const d=document.getElementById("fc");document.addEventListener("click",e=>{if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener("keydown",e=>{if(e.key==="Escape")d.open=false});d.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setTimeout(()=>{d.open=false},150)))}{const fone=document.getElementById("fone"),mail=document.getElementById("mail"),go=document.getElementById("go");
+const API="https://enviar-contato.viniciusferreiraes.workers.dev";let tsTok="";
+window.onTs=t=>{tsTok=t};window.onTsX=()=>{tsTok=""};
+const dig=x=>x.replace(/\D/g,"");
+const fmt=x=>{let d=dig(x);if(d.startsWith("55")&&d.length>11)d=d.slice(2);d=d.slice(0,11);if(!d&&x.indexOf("(")<0)return"";let o="("+d.slice(0,2);if(d.length>=2)o+=") ";if(d.length>2){const r=d.slice(2);o+=r.length>8?r.slice(0,5)+"-"+r.slice(5):(r.length>4?r.slice(0,4)+"-"+r.slice(4):r)}return o};
+fone.addEventListener("input",e=>{const del=/^delete/.test(e.inputType||"");let o=fmt(fone.value);if(del)o=o.replace(/[\s)(-]+$/,"");fone.value=o});
+const okFone=()=>dig(fone.value).length>=10,okMail=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim());
+go.addEventListener("click",async()=>{
+ if(!resumo){msg.textContent="Responda ao menos uma pergunta primeiro.";return}
+ if(!okFone()&&!okMail()){msg.textContent="Informe um WhatsApp (com DDD) ou um e-mail válido para retorno.";(fone.value?fone:mail).focus();return}
+ if(fone.value.trim()&&!okFone()){msg.textContent="WhatsApp incompleto: digite o DDD e o número.";fone.focus();return}
+ if(mail.value.trim()&&!okMail()){msg.textContent="E-mail inválido. Confira e tente de novo.";mail.focus();return}
+ if(!tsTok){msg.textContent="Aguarde a verificação de segurança terminar e clique de novo.";return}
+ go.disabled=true;msg.textContent="Enviando…";
+ try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({resumo,empresa:val("empresa"),fone:fone.value.trim(),mail:mail.value.trim(),token:tsTok})});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.ok){msg.textContent="Enviado! Nossa equipe retorna em breve pelo contato que você informou.";go.textContent="Enviado ✓"}
+  else{msg.textContent=(j.error||"Não foi possível enviar agora.")+" Se preferir, use “Copiar resumo” ou o “Fale conosco”.";go.disabled=false}
+ }catch(e){msg.textContent="Sem conexão com o envio. Use “Copiar resumo” ou o “Fale conosco”.";go.disabled=false}
+ tsTok="";try{window.turnstile&&window.turnstile.reset()}catch(e){}
+});}
+/* ---------- carrossel do portal ---------- */
 const car=document.getElementById("car"),prev=document.getElementById("prev"),next=document.getElementById("next"),cards=[...document.querySelectorAll("#mods .mod")];
 const slides=[...car.querySelectorAll(".slide")],tabs=[...document.querySelectorAll("#ctabs button")];
 let atual=0;
